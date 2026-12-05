@@ -46,6 +46,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
   const [showModal, setShowModal] = useState(false)
   const [joining, setJoining] = useState(false)
   const [redirectModal, setRedirectModal] = useState<{ url: string; kind: 'drive' | 'mega' } | null>(null)
+  const [creditModal, setCreditModal] = useState<{ url?: string; packLabel?: string } | null>(null)
 
   useEffect(() => {
     fetch(`/api/analytics?slug=${encodeURIComponent(analyticsSlug)}&type=character`)
@@ -76,11 +77,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
       .catch(() => {})
   }, [analyticsSlug, character.name, session])
 
-  const handleWebDownload = useCallback(async (url?: string, packLabel?: string) => {
-    if (!session) {
-      setShowModal(true)
-      return
-    }
+  const proceedWithDownload = useCallback(async (url?: string, packLabel?: string) => {
     const target = url || downloadUrl
     setJoining(true)
     try {
@@ -88,8 +85,8 @@ export default function CharacterPage({ character, parent, type }: Props) {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          userId: (session.user as any).discordId,
-          accessToken: (session.user as any).accessToken,
+          userId: (session?.user as any)?.discordId,
+          accessToken: (session?.user as any)?.accessToken,
         }),
       })
     } catch (_) {
@@ -106,6 +103,21 @@ export default function CharacterPage({ character, parent, type }: Props) {
       }
     }
   }, [session, downloadUrl, trackDownload])
+
+  const handleWebDownload = useCallback(async (url?: string, packLabel?: string) => {
+    if (!session) {
+      setShowModal(true)
+      return
+    }
+    // Show credit modal once per session
+    const CREDIT_KEY = 'scenepack_credit_seen'
+    const seen = (() => { try { return sessionStorage.getItem(CREDIT_KEY) === '1' } catch { return false } })()
+    if (!seen) {
+      setCreditModal({ url, packLabel })
+      return
+    }
+    proceedWithDownload(url, packLabel)
+  }, [session, proceedWithDownload])
 
   /* ── Two-button row used in single-pack layout ── */
   const TwoButtons = () => (
@@ -165,6 +177,56 @@ export default function CharacterPage({ character, parent, type }: Props) {
               <p style={{ marginTop: '0.75rem', color: '#847464', fontSize: '12px', textAlign: 'center' }}>
                 Free forever. No spam. Just scenepacks.
               </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Credit acknowledgement modal — shown once per session before download */}
+      <AnimatePresence>
+        {creditModal && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            style={{ position: 'fixed', inset: 0, zIndex: 110, background: 'rgba(0,0,0,0.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.18 }}
+              style={{ background: '#0f0b08', border: '1px solid #5e1b21', borderRadius: '0.5rem', padding: '2rem', maxWidth: '420px', width: '100%' }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1.1rem' }}>
+                <TikTokIcon size={22} color="#d4c5a9" />
+                <h2 style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#d4c5a9', fontSize: '1.7rem', lineHeight: 1 }}>
+                  One Quick Thing
+                </h2>
+              </div>
+              <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#d4c5a9', lineHeight: 1.7, marginBottom: '0.5rem' }}>
+                These scenepacks are free — all we ask is that you credit the creator on TikTok when you post:
+              </p>
+              <div style={{ padding: '0.75rem 1rem', borderRadius: '6px', background: 'rgba(255,255,255,0.05)', border: '1px solid #5e1b21', marginBottom: '1.5rem', textAlign: 'center' }}>
+                <span style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#e8dcc4', fontSize: '1.3rem', letterSpacing: '0.04em' }}>
+                  {CREATOR_TIKTOKS[(character as any).creatorId ?? ''] || '@idriss.ae on TikTok'}
+                </span>
+              </div>
+              <button
+                onClick={() => {
+                  try { sessionStorage.setItem('scenepack_credit_seen', '1') } catch (_) {}
+                  const { url, packLabel } = creditModal
+                  setCreditModal(null)
+                  proceedWithDownload(url, packLabel)
+                }}
+                style={{ width: '100%', background: '#5e1b21', color: '#d4c5a9', fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.15rem', padding: '1rem', borderRadius: '0.375rem', border: 'none', cursor: 'pointer', letterSpacing: '0.04em', marginBottom: '0.5rem' }}
+              >
+                Got it — take me to my pack →
+              </button>
+              <div style={{ textAlign: 'center' }}>
+                <button
+                  onClick={() => setCreditModal(null)}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#847464', fontSize: '0.85rem', fontFamily: '"IM Fell English", Georgia, serif', textDecoration: 'underline' }}
+                >
+                  Cancel
+                </button>
+              </div>
             </motion.div>
           </motion.div>
         )}

@@ -96,17 +96,14 @@ export default function GamePage({ params }: Props) {
         <div className="relative" style={{ zIndex: 1 }}>
           <ShowHero show={game} type="game" />
           {isGtaVi && (
-            <div className="mx-auto max-w-3xl px-4 pb-2 pt-1" style={{ zIndex: 2 }}>
-              <section aria-label="About GTA 6 Scenepacks">
-                <h2 style={{ fontFamily: '"Bebas Neue", system-ui, sans-serif', color: '#ff2d95', fontSize: '1.4rem', marginBottom: '0.4rem', letterSpacing: '0.05em' }}>
-                  About These Scenepacks
-                </h2>
-                <p style={{ color: '#d0b0c0', fontSize: '0.9rem', lineHeight: 1.6, fontFamily: 'Inter, system-ui, sans-serif' }}>
-                  These are free <strong>GTA 6</strong> scenepacks (<strong>GTA VI</strong>, <strong>GTA6</strong>, <strong>Grand Theft Auto VI</strong>) for video editors.
-                  Featuring aesthetic edit clips and best-of clips from Jason Duval and Lucia Caminos in 1080p 24fps.
-                  Free download — no watermarks, no paywalls.
-                </p>
-              </section>
+            /* Visually hidden — present for search crawlers, invisible to users */
+            <div aria-hidden="true" style={{ position: 'absolute', width: '1px', height: '1px', padding: 0, margin: '-1px', overflow: 'hidden', clip: 'rect(0,0,0,0)', whiteSpace: 'nowrap', border: 0 }}>
+              <h2>About GTA 6 Scenepacks (GTA VI)</h2>
+              <p>
+                Free GTA 6 scenepacks (GTA VI, GTA6, Grand Theft Auto VI) for video editors.
+                Aesthetic edit clips and best-of clips from Jason Duval and Lucia Caminos in 1080p 24fps.
+                Free download — no watermarks, no paywalls.
+              </p>
             </div>
           )}
           <CharacterGrid show={game} baseHref={`/games/${game.slug}`} />
