@@ -22,6 +22,15 @@ export function getBackgrounds(keywords: string[]): string[] {
 
 const STOP_WORDS = new Set(['the', 'a', 'an', 'of', 'and', 'or', 'in', 'v', 'to', 'for', 'on', 'at', 'by', 'is', 'it'])
 
+// Slugs that must only match their own specific keywords to prevent cross-contamination
+const SLUG_EXACT_KEYWORDS: Record<string, string[]> = {
+  'gta-v':  ['gtav', 'gta-v', 'gta_v', 'gta5', 'gta-5', 'gta_5', 'santos', 'michael', 'trevor', 'franklin'],
+  'gta-vi': ['gtavi', 'gta-vi', 'gta_vi', 'gta6', 'gta-6', 'gta_6', 'leonida', 'jason', 'duval', 'lucia', 'caminos'],
+}
+
+// Generic words that must never be used as background-match keywords
+const BLOCKED_GENERIC = new Set(['gta', 'grand', 'theft', 'vi', 'auto'])
+
 export function getBackgroundsAuto(data: any[]): string[] {
   const dir = path.join(process.cwd(), 'public', 'backgrounds')
   let files: string[]
@@ -33,16 +42,24 @@ export function getBackgroundsAuto(data: any[]): string[] {
 
   const keywords = new Set<string>()
   for (const item of data) {
+    const slug: string = item.slug?.toLowerCase() ?? ''
+
+    // Items with exact keyword overrides skip the generic slug/name extraction
+    if (SLUG_EXACT_KEYWORDS[slug]) {
+      for (const k of SLUG_EXACT_KEYWORDS[slug]) keywords.add(k)
+      continue
+    }
+
     if (item.slug) {
       for (const seg of item.slug.split('-')) {
         const s = seg.toLowerCase()
-        if (s.length > 1 && !STOP_WORDS.has(s)) keywords.add(s)
+        if (s.length > 1 && !STOP_WORDS.has(s) && !BLOCKED_GENERIC.has(s)) keywords.add(s)
       }
     }
     if (item.name) {
       for (const word of item.name.split(/[^a-zA-Z0-9]+/)) {
         const s = word.toLowerCase()
-        if (s.length > 1 && !STOP_WORDS.has(s)) keywords.add(s)
+        if (s.length > 1 && !STOP_WORDS.has(s) && !BLOCKED_GENERIC.has(s)) keywords.add(s)
       }
     }
   }

@@ -132,9 +132,12 @@ export default function HomeBrowse({ trendingChars, initialAnalytics }: HomeBrow
     if (!isSearching) return []
     const q = query.trim().toLowerCase()
     if (filter === 'all') {
-      return ALL_CHARS.filter(c =>
-        c.name.toLowerCase().includes(q) || c.parentName.toLowerCase().includes(q)
-      )
+      const GTA6_ALIASES = ['gta 6', 'gta6', 'gta-6', 'gta vi', 'gtavi', 'grand theft auto 6', 'grand theft auto vi']
+      const isGta6Query = GTA6_ALIASES.some(alias => q.includes(alias) || (alias.includes(q) && q.length >= 4))
+      return ALL_CHARS.filter(c => {
+        if (isGta6Query) return c.parentSlug === 'gta-vi'
+        return c.name.toLowerCase().includes(q) || c.parentName.toLowerCase().includes(q)
+      })
     }
     if (filter === 'show') {
       return (shows as any[]).filter(s =>
@@ -149,10 +152,13 @@ export default function HomeBrowse({ trendingChars, initialAnalytics }: HomeBrow
       )
     }
     if (filter === 'game') {
-      return (games as any[]).filter(g =>
-        g.name.toLowerCase().includes(q) ||
-        g.characters.some((c: any) => c.name.toLowerCase().includes(q))
-      )
+      // Normalize GTA 6 / GTA VI search variants so they always match the GTA VI entry
+      const GTA6_ALIASES = ['gta 6', 'gta6', 'gta-6', 'gta vi', 'gtavi', 'grand theft auto 6', 'grand theft auto vi', 'grand theft auto6']
+      const isGta6Query = GTA6_ALIASES.some(alias => q.includes(alias) || alias.includes(q) && q.length >= 4)
+      return (games as any[]).filter(g => {
+        if (isGta6Query) return g.slug === 'gta-vi'
+        return g.name.toLowerCase().includes(q) || g.characters.some((c: any) => c.name.toLowerCase().includes(q))
+      })
     }
     return (sports as any[]).filter(s =>
       s.name.toLowerCase().includes(q) ||

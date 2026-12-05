@@ -1,6 +1,7 @@
 import HeroSection from '@/components/HeroSection'
 import HomeBrowse from '@/components/HomeBrowse'
 import PopularCreators from '@/components/PopularCreators'
+import Gta6AnnouncementStrip from '@/components/Gta6AnnouncementStrip'
 import { getTrendingChars, getAnalyticsMap, getDiscordAvatar } from '@/lib/serverData'
 import { getCreatorStats } from '@/lib/creatorStats'
 
@@ -28,6 +29,8 @@ export default async function HomePage() {
       }} />
 
       <HeroSection />
+
+      <Gta6AnnouncementStrip />
 
       <HomeBrowse
         trendingChars={trendingChars}

@@ -575,6 +575,16 @@ body::before {
 }
 .card-lanterns:hover { filter: brightness(1.1); box-shadow: 0 12px 40px rgba(0,0,0,0.95), 0 4px 16px rgba(0,255,65,0.4); }
 
+.card-gtavi {
+  background: rgba(13,6,20,0.97);
+  border: 1px solid #3d1040;
+  border-top: 3px solid #ff2d95;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.92), 0 2px 8px rgba(255,45,149,0.25);
+  backdrop-filter: blur(6px);
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+.card-gtavi:hover { filter: brightness(1.1); box-shadow: 0 12px 40px rgba(0,0,0,0.95), 0 4px 16px rgba(255,45,149,0.45); }
+
 /* CLASSIFIED stamp (Barry) */
 .stamp-classified {
   position: absolute; top: 14px; right: 8px; z-index: 3;
