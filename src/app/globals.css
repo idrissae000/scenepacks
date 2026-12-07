@@ -585,6 +585,18 @@ body::before {
 }
 .card-gtavi:hover { filter: brightness(1.1); box-shadow: 0 12px 40px rgba(0,0,0,0.95), 0 4px 16px rgba(255,45,149,0.45); }
 
+/* GTA VI — Vice City palette (active). Classic pink version is .card-gtavi above. */
+.card-gtavi-vice {
+  background: rgba(18,5,42,0.97);
+  border: 1px solid #4a1d7a;
+  border-top: 3px solid #e8579f;
+  border-image: none;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.92), 0 2px 8px rgba(232,87,159,0.3);
+  backdrop-filter: blur(6px);
+  transition: filter 0.2s ease, box-shadow 0.2s ease;
+}
+.card-gtavi-vice:hover { filter: brightness(1.1); box-shadow: 0 12px 40px rgba(0,0,0,0.95), 0 4px 16px rgba(245,160,90,0.45); }
+
 /* CLASSIFIED stamp (Barry) */
 .stamp-classified {
   position: absolute; top: 14px; right: 8px; z-index: 3;

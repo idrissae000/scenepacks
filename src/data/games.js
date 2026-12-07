@@ -1,6 +1,39 @@
 const DISCORD = 'https://discord.com/invite/98C5YUeEz7'
 const IDRISS = '349045631656001537'
 
+// GTA VI themes. Switch GTAVI_THEME below to GTAVI_THEME_CLASSIC to go back.
+const GTAVI_THEME_CLASSIC = {
+  bg: '#0d0614', surface: '#1a0a1f',
+  accent: '#ff2d95', accentLight: '#ff7a1a', highlight: '#2de2e6',
+  text: '#ffffff', muted: '#b080a0', border: '#3d1040',
+  cardText: '#ffffff', cardMuted: '#c090b0',
+  headingFont: '"Bebas Neue", system-ui, sans-serif',
+  bodyFont: '"Bebas Neue", system-ui, sans-serif',
+  texClass: '', cardClass: 'card-gtavi',
+  bgImage: '/backgrounds/gtavi bg.webp',
+  logo: '/logos/gtavi logo.webp',
+  atmosphere: [], loadFx: null, titleFx: null,
+  label: 'Leonida — Vice City', tagline: 'Two against the world.',
+  cursor: 'default',
+}
+
+const GTAVI_THEME_VICE = {
+  bg: '#12052a', surface: '#1e0a3c',
+  accent: '#e8579f', accentLight: '#f5a05a', highlight: '#5b7be8',
+  text: '#ffffff', muted: '#c4a0e0', border: '#4a1d7a',
+  cardText: '#ffffff', cardMuted: '#d0b0ea',
+  headingFont: '"Bebas Neue", system-ui, sans-serif',
+  bodyFont: '"Bebas Neue", system-ui, sans-serif',
+  texClass: '', cardClass: 'card-gtavi-vice',
+  bgImage: '/backgrounds/gtavi bg.webp',
+  logo: '/logos/gtavi logo.webp',
+  atmosphere: [], loadFx: null, titleFx: null,
+  label: 'Leonida — Vice City', tagline: 'Two against the world.',
+  cursor: 'default',
+}
+
+const GTAVI_THEME = GTAVI_THEME_VICE
+
 export const games = [
   {
     id: 1,
@@ -226,20 +259,7 @@ export const games = [
     name: 'Grand Theft Auto VI',
     slug: 'gta-vi',
     blurb: 'Return to Vice City. A new generation of criminals, a sun-soaked state of Leonida and a story built on two people against the world.',
-    theme: {
-      bg: '#0d0614', surface: '#1a0a1f',
-      accent: '#ff2d95', accentLight: '#ff7a1a', highlight: '#2de2e6',
-      text: '#ffffff', muted: '#b080a0', border: '#3d1040',
-      cardText: '#ffffff', cardMuted: '#c090b0',
-      headingFont: '"Bebas Neue", system-ui, sans-serif',
-      bodyFont: '"Bebas Neue", system-ui, sans-serif',
-      texClass: '', cardClass: 'card-gtavi',
-      bgImage: '/backgrounds/gtavi bg.webp',
-      logo: '/logos/gtavi logo.webp',
-      atmosphere: [], loadFx: null, titleFx: null,
-      label: 'Leonida — Vice City', tagline: 'Two against the world.',
-      cursor: 'default',
-    },
+    theme: GTAVI_THEME,
     characters: [
       {
         id: 'jason-duval',

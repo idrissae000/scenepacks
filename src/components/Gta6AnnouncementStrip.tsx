@@ -10,7 +10,8 @@ export default function Gta6AnnouncementStrip() {
   return (
     <div
       style={{
-        background: '#ff2d95',
+        // Classic: '#ff2d95'
+        background: 'linear-gradient(90deg, #4263d0 0%, #a94fc4 35%, #e8579f 65%, #f5a05a 100%)',
         color: '#ffffff',
         padding: '10px 16px',
         display: 'flex',
