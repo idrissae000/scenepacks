@@ -4,16 +4,16 @@ import Link from 'next/link'
 
 export default function Footer() {
   return (
-    <footer className="relative mt-24" style={{ background: '#080604', borderTop: '1px solid #5e1b21' }}>
+    <footer className="relative mt-24" style={{ background: '#080604', borderTop: '1px solid var(--mob-red)' }}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
         <div className="flex flex-col md:flex-row items-center md:items-start justify-between gap-10">
           {/* Brand */}
           <div className="text-center md:text-left">
             <div style={{ lineHeight: 1 }}>
-              <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#d4c5a9', fontSize: '1.6rem', lineHeight: 1 }}>
+              <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1.6rem', lineHeight: 1 }}>
                 Idriss Scenes
               </div>
-              <div style={{ fontFamily: '"Great Vibes", cursive', color: '#a08868', fontSize: '1.25rem', marginTop: '-0.4rem', paddingLeft: '0.4rem', lineHeight: 1 }}>
+              <div style={{ fontFamily: '"Great Vibes", cursive', color: 'var(--mob-taupe-2)', fontSize: '1.25rem', marginTop: '-0.4rem', paddingLeft: '0.4rem', lineHeight: 1 }}>
                 aesthetic scenepacks
               </div>
             </div>
@@ -28,9 +28,9 @@ export default function Footer() {
               <div className="space-y-2">
                 {[['/', 'Home'], ['/shows', 'Shows'], ['/movies', 'Movies'], ['/games', 'Games'], ['/sports', 'Sports'], ['/creators', 'Creators'], ['/request', 'Request'], ['/support', 'Support'], ['/coming-soon', 'Coming Soon']].map(([href, label]) => (
                   <div key={href}>
-                    <Link href={href} className="text-sm transition-colors" style={{ fontFamily: 'Inter, system-ui, sans-serif', color: '#847464' }}
-                      onMouseEnter={e => e.currentTarget.style.color = '#d4c5a9'}
-                      onMouseLeave={e => e.currentTarget.style.color = '#847464'}>
+                    <Link href={href} className="text-sm transition-colors" style={{ fontFamily: 'Inter, system-ui, sans-serif', color: 'var(--mob-taupe)' }}
+                      onMouseEnter={e => e.currentTarget.style.color = 'var(--mob-cream)'}
+                      onMouseLeave={e => e.currentTarget.style.color = 'var(--mob-taupe)'}>
                       {label}
                     </Link>
                   </div>
@@ -63,19 +63,19 @@ export default function Footer() {
 
         <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-sm" style={{ fontFamily: 'Inter, system-ui, sans-serif', color: '#6a5a48' }}>
-            <span style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#d4c5a9' }}>idriss.ae</span>
+            <span style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)' }}>idriss.ae</span>
             <span> on </span>
             <a href="https://www.tiktok.com/@idriss.ae" target="_blank" rel="noopener noreferrer"
               className="transition-opacity hover:opacity-80" style={{ color: '#e55c35' }}>TikTok</a>
             <span style={{ fontStyle: 'italic' }}> — Give your credits or sleep with the fishes.</span>
           </p>
           <div className="flex items-center gap-4">
-            <p className="text-sm opacity-40" style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'italic', color: '#847464' }}>
+            <p className="text-sm opacity-40" style={{ fontFamily: 'Inter, system-ui, sans-serif', fontStyle: 'italic', color: 'var(--mob-taupe)' }}>
               &ldquo;A man who doesn&apos;t spend time with his family can never be a real man.&rdquo;
             </p>
-            <Link href="/dmca" className="text-xs transition-colors shrink-0" style={{ fontFamily: 'Inter, system-ui, sans-serif', color: '#d4c5a9', letterSpacing: '0.04em' }}
+            <Link href="/dmca" className="text-xs transition-colors shrink-0" style={{ fontFamily: 'Inter, system-ui, sans-serif', color: 'var(--mob-cream)', letterSpacing: '0.04em' }}
               onMouseEnter={e => e.currentTarget.style.color = '#e55c35'}
-              onMouseLeave={e => e.currentTarget.style.color = '#d4c5a9'}>
+              onMouseLeave={e => e.currentTarget.style.color = 'var(--mob-cream)'}>
               DMCA &amp; Legal
             </Link>
           </div>

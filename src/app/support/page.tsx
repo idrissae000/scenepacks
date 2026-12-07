@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 
 export default function SupportPage() {
   return (
-    <div className="pt-28 pb-20 px-4" style={{ background: '#0d0a07' }}>
+    <div className="pt-28 pb-20 px-4" style={{ background: 'var(--mob-bg)' }}>
       <div className="mx-auto max-w-2xl">
         {/* Header */}
         <motion.div
@@ -14,11 +14,11 @@ export default function SupportPage() {
           className="text-center mb-14"
         >
           <div className="mob-label mb-3">Keep the Fire Burning</div>
-          <h1 className="font-mobsters mb-4" style={{ fontSize: 'clamp(2.5rem, 8vw, 4.5rem)', color: '#d4c5a9' }}>
+          <h1 className="font-mobsters mb-4" style={{ fontSize: 'clamp(2.5rem, 8vw, 4.5rem)', color: 'var(--mob-cream)' }}>
             Support the Family
           </h1>
           <div className="mob-divider max-w-[60px] mx-auto mb-6" />
-          <p className="text-sm leading-relaxed max-w-md mx-auto font-fell italic" style={{ color: '#847464' }}>
+          <p className="text-sm leading-relaxed max-w-md mx-auto font-fell italic" style={{ color: 'var(--mob-taupe)' }}>
             Everything here is free. If you want to show love and keep this going,
             anything helps. Even a coffee goes a long way.
           </p>
@@ -32,15 +32,15 @@ export default function SupportPage() {
           className="rounded-sm overflow-hidden mb-5"
           style={{
             background: '#120e08',
-            border: '1px solid rgba(94,27,33,0.3)',
-            boxShadow: '0 8px 48px rgba(94,27,33,0.15)',
+            border: '1px solid rgba(var(--mob-red-rgb),0.3)',
+            boxShadow: '0 8px 48px rgba(var(--mob-red-rgb),0.15)',
           }}
         >
-          <div className="h-1" style={{ background: 'linear-gradient(90deg, #5e1b21, #e55c35)' }} />
+          <div className="h-1" style={{ background: 'linear-gradient(90deg, var(--mob-red), #e55c35)' }} />
           <div className="p-8 text-center">
             <div className="mob-divider max-w-[50px] mx-auto mb-5" />
-            <h2 className="font-fell italic text-3xl mb-3" style={{ color: '#d4c5a9' }}>Buy Me a Coffee</h2>
-            <p className="text-sm leading-relaxed mb-8 max-w-sm mx-auto font-fell italic" style={{ color: '#847464' }}>
+            <h2 className="font-fell italic text-3xl mb-3" style={{ color: 'var(--mob-cream)' }}>Buy Me a Coffee</h2>
+            <p className="text-sm leading-relaxed mb-8 max-w-sm mx-auto font-fell italic" style={{ color: 'var(--mob-taupe)' }}>
               Every coffee keeps the scenepacks coming. No subscription, no pressure —
               just a one-time show of love if the work means something to you.
             </p>
@@ -50,12 +50,12 @@ export default function SupportPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-12 py-4 rounded-sm transition-all duration-200 text-xl font-bold tracking-wider uppercase"
               style={{
-                background: 'linear-gradient(135deg, #5e1b21, #7a2028)',
-                color: '#d4c5a9',
+                background: 'linear-gradient(135deg, var(--mob-red), #7a2028)',
+                color: 'var(--mob-cream)',
                 border: '1px solid rgba(229,92,53,0.3)',
                 fontFamily: 'Inter, system-ui, sans-serif',
               }}
-              onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 4px 24px rgba(94,27,33,0.5)'}
+              onMouseEnter={(e) => e.currentTarget.style.boxShadow = '0 4px 24px rgba(var(--mob-red-rgb),0.5)'}
               onMouseLeave={(e) => e.currentTarget.style.boxShadow = 'none'}
             >
               Support on Ko-fi
@@ -83,7 +83,7 @@ export default function SupportPage() {
               icon: <DiscordIcon />,
               label: 'Discord',
               sub: 'Join the community',
-              color: '#5e1b21',
+              color: 'var(--mob-red)',
             },
           ].map(({ href, icon, label, sub, color }) => (
             <a
@@ -104,12 +104,12 @@ export default function SupportPage() {
                 <span style={{ color }}>{icon}</span>
               </div>
               <div>
-                <div className="text-sm font-fell" style={{ color: '#d4c5a9' }}>
+                <div className="text-sm font-fell" style={{ color: 'var(--mob-cream)' }}>
                   {label}
                 </div>
-                <div className="text-xs" style={{ color: '#847464' }}>{sub}</div>
+                <div className="text-xs" style={{ color: 'var(--mob-taupe)' }}>{sub}</div>
               </div>
-              <div className="ml-auto text-sm" style={{ color: '#847464' }}>→</div>
+              <div className="ml-auto text-sm" style={{ color: 'var(--mob-taupe)' }}>→</div>
             </a>
           ))}
         </motion.div>
@@ -122,10 +122,10 @@ export default function SupportPage() {
           className="text-center mt-14"
         >
           <div className="mob-divider max-w-[80px] mx-auto mb-6" />
-          <p className="text-sm opacity-60 font-fell italic" style={{ color: '#847464' }}>
+          <p className="text-sm opacity-60 font-fell italic" style={{ color: 'var(--mob-taupe)' }}>
             &ldquo;A man who doesn&apos;t spend time with his family can never be a real man.&rdquo;
           </p>
-          <p className="text-xs mt-2 opacity-30" style={{ color: '#847464' }}>— Don Corleone</p>
+          <p className="text-xs mt-2 opacity-30" style={{ color: 'var(--mob-taupe)' }}>— Don Corleone</p>
         </motion.div>
       </div>
     </div>

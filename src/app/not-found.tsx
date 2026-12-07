@@ -7,7 +7,7 @@ export default function NotFound() {
   return (
     <div
       className="min-h-screen flex items-center justify-center px-4"
-      style={{ background: '#0d0a07' }}
+      style={{ background: 'var(--mob-bg)' }}
     >
       <motion.div
         initial={{ opacity: 0, y: 24 }}
@@ -21,7 +21,7 @@ export default function NotFound() {
           className="font-mobsters mb-4"
           style={{
             fontSize: 'clamp(2.5rem, 8vw, 5rem)',
-            color: '#d4c5a9',
+            color: 'var(--mob-cream)',
           }}
         >
           Page Not Found
@@ -31,7 +31,7 @@ export default function NotFound() {
 
         <p
           className="text-sm leading-relaxed mb-10 font-fell italic"
-          style={{ color: '#847464' }}
+          style={{ color: 'var(--mob-taupe)' }}
         >
           You&apos;re looking for something that doesn&apos;t exist. Smart move
           — or maybe not.
@@ -41,16 +41,16 @@ export default function NotFound() {
           href="/"
           className="px-8 py-3 rounded-sm text-sm font-bold tracking-wider uppercase transition-all duration-200 inline-block"
           style={{
-            background: 'linear-gradient(135deg, #3d1419, #5e1b21)',
-            color: '#d4c5a9',
-            border: '1px solid rgba(94,27,33,0.4)',
+            background: 'linear-gradient(135deg, #3d1419, var(--mob-red))',
+            color: 'var(--mob-cream)',
+            border: '1px solid rgba(var(--mob-red-rgb),0.4)',
             fontFamily: 'Inter, system-ui, sans-serif',
           }}
           onMouseEnter={(e) =>
             (e.currentTarget.style.borderColor = 'rgba(229,92,53,0.5)')
           }
           onMouseLeave={(e) =>
-            (e.currentTarget.style.borderColor = 'rgba(94,27,33,0.4)')
+            (e.currentTarget.style.borderColor = 'rgba(var(--mob-red-rgb),0.4)')
           }
         >
           ← Back Home

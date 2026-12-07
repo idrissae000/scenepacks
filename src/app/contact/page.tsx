@@ -44,8 +44,8 @@ const STATS = [
 ]
 
 const ACCENT = '#e55c35'
-const MUTED = '#847464'
-const TEXT = '#d4c5a9'
+const MUTED = 'var(--mob-taupe)'
+const TEXT = 'var(--mob-cream)'
 const HEADING_FONT = '"Mobsters","Palatino Linotype",serif'
 const BODY_FONT = 'Inter, system-ui, sans-serif'
 
@@ -130,7 +130,7 @@ export default function ContactPage() {
                 initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5, delay: 0.25 + i * 0.07 }}
                 className="rounded-md p-5"
-                style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(94,27,33,0.4)' }}
+                style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(var(--mob-red-rgb),0.4)' }}
               >
                 <div className="flex items-start gap-2 mb-2">
                   <span style={{ color: ACCENT, lineHeight: 1.6 }}>—</span>

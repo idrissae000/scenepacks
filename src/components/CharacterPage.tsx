@@ -136,7 +136,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
         onClick={() => handleWebDownload()}
         disabled={joining}
         className="flex-1 flex items-center justify-center gap-2 py-4 rounded-md tracking-wider uppercase transition-transform duration-200 hover:scale-[1.02]"
-        style={{ fontFamily: t.headingFont, fontSize: '0.95rem', fontWeight: 700, background: '#0d0907', color: '#ffffff', border: '2px solid #d4c5a9', cursor: joining ? 'default' : 'pointer', opacity: joining ? 0.8 : 1 }}
+        style={{ fontFamily: t.headingFont, fontSize: '0.95rem', fontWeight: 700, background: '#0d0907', color: '#ffffff', border: '2px solid var(--mob-cream)', cursor: joining ? 'default' : 'pointer', opacity: joining ? 0.8 : 1 }}
       >
         {!session && <LockIcon />}
         {joining ? 'Joining...' : 'Web Download'}
@@ -160,12 +160,12 @@ export default function CharacterPage({ character, parent, type }: Props) {
               initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.18 }}
               onClick={e => e.stopPropagation()}
-              style={{ background: '#0f0b08', border: '1px solid #5e1b21', borderRadius: '0.5rem', padding: '2rem', maxWidth: '400px', width: '100%' }}
+              style={{ background: '#0f0b08', border: '1px solid var(--mob-red)', borderRadius: '0.5rem', padding: '2rem', maxWidth: '400px', width: '100%' }}
             >
-              <h2 style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#d4c5a9', fontSize: '1.8rem', marginBottom: '0.75rem' }}>
+              <h2 style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1.8rem', marginBottom: '0.75rem' }}>
                 Get This Pack
               </h2>
-              <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#d4c5a9', marginBottom: '1.5rem', lineHeight: 1.6 }}>
+              <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', marginBottom: '1.5rem', lineHeight: 1.6 }}>
                 Login with Discord to access the web download for this pack.
               </p>
               <button
@@ -174,7 +174,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
               >
                 <DiscordIcon /> Login with Discord
               </button>
-              <p style={{ marginTop: '0.75rem', color: '#847464', fontSize: '12px', textAlign: 'center' }}>
+              <p style={{ marginTop: '0.75rem', color: 'var(--mob-taupe)', fontSize: '12px', textAlign: 'center' }}>
                 Free forever. No spam. Just scenepacks.
               </p>
             </motion.div>
@@ -192,18 +192,18 @@ export default function CharacterPage({ character, parent, type }: Props) {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.18 }}
-              style={{ background: '#0f0b08', border: '1px solid #5e1b21', borderRadius: '0.5rem', padding: '2rem', maxWidth: '420px', width: '100%' }}
+              style={{ background: '#0f0b08', border: '1px solid var(--mob-red)', borderRadius: '0.5rem', padding: '2rem', maxWidth: '420px', width: '100%' }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '1.1rem' }}>
-                <TikTokIcon size={22} color="#d4c5a9" />
-                <h2 style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#d4c5a9', fontSize: '1.7rem', lineHeight: 1 }}>
+                <TikTokIcon size={22} color="var(--mob-cream)" />
+                <h2 style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1.7rem', lineHeight: 1 }}>
                   One Quick Thing
                 </h2>
               </div>
-              <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#d4c5a9', lineHeight: 1.7, marginBottom: '0.5rem' }}>
+              <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', lineHeight: 1.7, marginBottom: '0.5rem' }}>
                 These scenepacks are free — all we ask is that you credit the creator on TikTok when you post:
               </p>
-              <div style={{ padding: '0.75rem 1rem', borderRadius: '6px', background: 'rgba(255,255,255,0.05)', border: '1px solid #5e1b21', marginBottom: '1.5rem', textAlign: 'center' }}>
+              <div style={{ padding: '0.75rem 1rem', borderRadius: '6px', background: 'rgba(255,255,255,0.05)', border: '1px solid var(--mob-red)', marginBottom: '1.5rem', textAlign: 'center' }}>
                 <span style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#e8dcc4', fontSize: '1.3rem', letterSpacing: '0.04em' }}>
                   {CREATOR_TIKTOKS[(character as any).creatorId ?? ''] || '@idriss.ae on TikTok'}
                 </span>
@@ -215,14 +215,14 @@ export default function CharacterPage({ character, parent, type }: Props) {
                   setCreditModal(null)
                   proceedWithDownload(url, packLabel)
                 }}
-                style={{ width: '100%', background: '#5e1b21', color: '#d4c5a9', fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.15rem', padding: '1rem', borderRadius: '0.375rem', border: 'none', cursor: 'pointer', letterSpacing: '0.04em', marginBottom: '0.5rem' }}
+                style={{ width: '100%', background: 'var(--mob-red)', color: 'var(--mob-cream)', fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.15rem', padding: '1rem', borderRadius: '0.375rem', border: 'none', cursor: 'pointer', letterSpacing: '0.04em', marginBottom: '0.5rem' }}
               >
                 Got it — take me to my pack →
               </button>
               <div style={{ textAlign: 'center' }}>
                 <button
                   onClick={() => setCreditModal(null)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#847464', fontSize: '0.85rem', fontFamily: '"IM Fell English", Georgia, serif', textDecoration: 'underline' }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--mob-taupe)', fontSize: '0.85rem', fontFamily: '"IM Fell English", Georgia, serif', textDecoration: 'underline' }}
                 >
                   Cancel
                 </button>
@@ -242,15 +242,15 @@ export default function CharacterPage({ character, parent, type }: Props) {
             <motion.div
               initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
               transition={{ duration: 0.18 }}
-              style={{ background: '#0f0b08', border: '1px solid #5e1b21', borderRadius: '0.5rem', padding: '2rem', maxWidth: '480px', width: '100%', maxHeight: '90vh', overflowY: 'auto' }}
+              style={{ background: '#0f0b08', border: '1px solid var(--mob-red)', borderRadius: '0.5rem', padding: '2rem', maxWidth: '480px', width: '100%', maxHeight: '90vh', overflowY: 'auto' }}
             >
-              <h2 style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#d4c5a9', fontSize: '1.6rem', marginBottom: '1rem', lineHeight: 1.2 }}>
+              <h2 style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1.6rem', marginBottom: '1rem', lineHeight: 1.2 }}>
                 {redirectModal.kind === 'drive' ? "You're being redirected to Google Drive" : "You're being redirected to Mega"}
               </h2>
 
               {redirectModal.kind === 'drive' ? (
                 <>
-                  <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#d4c5a9', lineHeight: 1.7, marginBottom: '0.75rem' }}>
+                  <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', lineHeight: 1.7, marginBottom: '0.75rem' }}>
                     Your scenepack is hosted on Google Drive. Once redirected, download all files as shown below.
                   </p>
                   <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#e55c35', lineHeight: 1.6, marginBottom: '1.25rem', fontWeight: 600 }}>
@@ -267,7 +267,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
                 </>
               ) : (
                 <>
-                  <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#d4c5a9', lineHeight: 1.7, marginBottom: '0.75rem' }}>
+                  <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', lineHeight: 1.7, marginBottom: '0.75rem' }}>
                     Your scenepack is hosted on Mega. Once redirected your download will begin automatically or click the download button to start it.
                   </p>
                   <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#e55c35', lineHeight: 1.6, marginBottom: '1.5rem', fontWeight: 600 }}>
@@ -278,14 +278,14 @@ export default function CharacterPage({ character, parent, type }: Props) {
 
               <button
                 onClick={() => { window.open(redirectModal.url, '_blank'); setRedirectModal(null) }}
-                style={{ width: '100%', background: '#5e1b21', color: '#d4c5a9', fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.1rem', padding: '1rem', borderRadius: '0.375rem', border: 'none', cursor: 'pointer', letterSpacing: '0.04em' }}
+                style={{ width: '100%', background: 'var(--mob-red)', color: 'var(--mob-cream)', fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.1rem', padding: '1rem', borderRadius: '0.375rem', border: 'none', cursor: 'pointer', letterSpacing: '0.04em' }}
               >
                 Take me to my pack →
               </button>
               <div style={{ textAlign: 'center', marginTop: '0.875rem' }}>
                 <button
                   onClick={() => setRedirectModal(null)}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#847464', fontSize: '0.85rem', fontFamily: '"IM Fell English", Georgia, serif', textDecoration: 'underline' }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--mob-taupe)', fontSize: '0.85rem', fontFamily: '"IM Fell English", Georgia, serif', textDecoration: 'underline' }}
                 >
                   Cancel
                 </button>
@@ -410,7 +410,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
                           onClick={() => handleWebDownload(pack.packLink, pack.label)}
                           disabled={joining}
                           className="flex items-center justify-center gap-2 py-3 rounded-sm tracking-wider uppercase transition-transform duration-200 hover:scale-[1.02]"
-                          style={{ fontFamily: t.headingFont, fontSize: '0.85rem', fontWeight: 700, background: '#0d0907', color: '#ffffff', border: '2px solid #d4c5a9', cursor: joining ? 'default' : 'pointer', opacity: joining ? 0.8 : 1 }}
+                          style={{ fontFamily: t.headingFont, fontSize: '0.85rem', fontWeight: 700, background: '#0d0907', color: '#ffffff', border: '2px solid var(--mob-cream)', cursor: joining ? 'default' : 'pointer', opacity: joining ? 0.8 : 1 }}
                         >
                           {!session && <LockIcon />}
                           {joining ? 'Joining...' : 'Web Download'}

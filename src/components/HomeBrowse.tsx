@@ -196,14 +196,14 @@ export default function HomeBrowse({ trendingChars, initialAnalytics }: HomeBrow
   }
 
   const pillBase: React.CSSProperties = {
-    background: '#0f0b08', color: '#847464',
-    border: '1px solid #3d1215', borderRadius: '999px',
+    background: '#0f0b08', color: 'var(--mob-taupe)',
+    border: '1px solid var(--mob-border)', borderRadius: '999px',
     padding: '6px 16px', fontSize: '13px', fontWeight: 500,
     fontFamily: 'Inter, system-ui, sans-serif', cursor: 'pointer',
     transition: 'all 0.18s ease', whiteSpace: 'nowrap',
   }
   const pillActive: React.CSSProperties = {
-    background: '#5e1b21', color: '#d4c5a9', border: '1px solid transparent',
+    background: 'var(--mob-red)', color: 'var(--mob-cream)', border: '1px solid transparent',
   }
 
   return (
@@ -214,7 +214,7 @@ export default function HomeBrowse({ trendingChars, initialAnalytics }: HomeBrow
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }}
           className="text-center mb-10">
           <div className="mob-label mb-3">Characters</div>
-          <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', color: '#d4c5a9', fontSize: '2.6rem', fontStyle: 'italic' }}>
+          <h2 style={{ fontFamily: 'Inter, system-ui, sans-serif', color: 'var(--mob-cream)', fontSize: '2.6rem', fontStyle: 'italic' }}>
             Browse Characters
           </h2>
           <div className="divider-stain max-w-[80px] mx-auto mt-4" />
@@ -237,8 +237,8 @@ export default function HomeBrowse({ trendingChars, initialAnalytics }: HomeBrow
               placeholder={filter === 'all' ? 'Search characters, shows, games...' : `Search ${filter}s...`}
               className="w-full pl-11 pr-4 py-3 rounded-lg outline-none transition-all duration-200"
               style={{
-                background: 'rgba(18,10,8,0.9)', border: '2px solid #5e1b21',
-                color: '#d4c5a9', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.95rem',
+                background: 'rgba(18,10,8,0.9)', border: '2px solid var(--mob-red)',
+                color: 'var(--mob-cream)', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.95rem',
               }}
             />
           </div>
@@ -263,7 +263,7 @@ export default function HomeBrowse({ trendingChars, initialAnalytics }: HomeBrow
                 >
                   <select value={sortType} onChange={e => setSortType(e.target.value as SortType)}
                     style={{
-                      background: '#0f0b08', border: '1px solid #3d1215', color: '#847464',
+                      background: '#0f0b08', border: '1px solid var(--mob-border)', color: 'var(--mob-taupe)',
                       borderRadius: '999px', padding: '6px 28px 6px 12px', fontSize: '13px',
                       fontFamily: 'Inter, system-ui, sans-serif', cursor: 'pointer', outline: 'none', appearance: 'none',
                       backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23847464' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E")`,
@@ -274,13 +274,13 @@ export default function HomeBrowse({ trendingChars, initialAnalytics }: HomeBrow
 
                   <button onClick={() => setSortDesc(v => !v)} title="Reverse order"
                     style={{
-                      background: '#0f0b08', border: '1px solid #3d1215', borderRadius: '50%',
+                      background: '#0f0b08', border: '1px solid var(--mob-border)', borderRadius: '50%',
                       width: '32px', height: '32px', display: 'flex', alignItems: 'center',
                       justifyContent: 'center', cursor: 'pointer', flexShrink: 0,
                     }}>
                     <motion.svg animate={{ rotate: sortDesc ? 0 : 180 }} transition={{ duration: 0.22, ease: 'easeInOut' }}
                       width="14" height="14" viewBox="0 0 24 24" fill="none"
-                      stroke="#847464" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      stroke="var(--mob-taupe)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                       <polyline points="6 9 12 15 18 9" />
                     </motion.svg>
                   </button>
@@ -346,13 +346,13 @@ export default function HomeBrowse({ trendingChars, initialAnalytics }: HomeBrow
                     disabled={loadingMore}
                     style={{
                       background: loadingMore ? '#1a1008' : '#0f0b08',
-                      border: '1px solid #5e1b21', color: '#d4c5a9',
+                      border: '1px solid var(--mob-red)', color: 'var(--mob-cream)',
                       borderRadius: '999px', padding: '12px 36px',
                       fontSize: '14px', fontFamily: 'Inter, system-ui, sans-serif',
                       fontWeight: 500, cursor: loadingMore ? 'default' : 'pointer',
                       transition: 'all 0.18s ease',
                     }}
-                    onMouseEnter={e => { if (!loadingMore) e.currentTarget.style.background = '#5e1b21' }}
+                    onMouseEnter={e => { if (!loadingMore) e.currentTarget.style.background = 'var(--mob-red)' }}
                     onMouseLeave={e => { e.currentTarget.style.background = loadingMore ? '#1a1008' : '#0f0b08' }}
                   >
                     {loadingMore ? 'Loading...' : 'Load More'}
@@ -379,7 +379,7 @@ function CharCard({ char, index, isNew, isTrending }: { char: any; index: number
       <Link href={char.href} className="block group"
         style={{ aspectRatio: '1 / 1', position: 'relative', overflow: 'hidden', borderRadius: '0.5rem', display: 'block' }}>
         <div style={{ position: 'absolute', inset: 0, transition: 'border-color 200ms', border: '2px solid rgba(255,255,255,0.07)', borderRadius: '0.5rem', zIndex: 2, pointerEvents: 'none' }}
-          className="group-hover:border-[#5e1b21]" />
+          className="group-hover:border-[var(--mob-red)]" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={char.image} alt={char.name}
           className="w-full h-full transition-transform duration-200 group-hover:scale-[1.03]"
@@ -421,7 +421,7 @@ function CompactCategoryCard({ item, index, hrefBase }: { item: any; index: numb
       transition={{ duration: 0.3, delay: Math.min(index * 0.05, 0.3) }}
     >
       <Link href={`${hrefBase}/${item.slug}`} className="block group">
-        <article className="rounded-md overflow-hidden" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(94,27,33,0.35)', transition: 'border-color 0.18s' }}>
+        <article className="rounded-md overflow-hidden" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(var(--mob-red-rgb),0.35)', transition: 'border-color 0.18s' }}>
           <div className="overflow-hidden" style={{ aspectRatio: '16/9' }}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={item.theme.logo} alt={item.name}
@@ -429,10 +429,10 @@ function CompactCategoryCard({ item, index, hrefBase }: { item: any; index: numb
               onError={(e) => { (e.target as HTMLImageElement).style.display = 'none' }} />
           </div>
           <div className="px-3 py-2.5">
-            <h2 className="font-mobsters leading-tight truncate" style={{ color: '#d4c5a9', fontSize: '1rem' }}>{item.name}</h2>
+            <h2 className="font-mobsters leading-tight truncate" style={{ color: 'var(--mob-cream)', fontSize: '1rem' }}>{item.name}</h2>
             <span className="inline-block mt-1 text-xs font-semibold" style={{
-              color: '#e8dcc4', background: 'rgba(94,27,33,0.45)',
-              border: '1px solid #5e1b21', borderRadius: '3px', padding: '1px 7px',
+              color: '#e8dcc4', background: 'rgba(var(--mob-red-rgb),0.45)',
+              border: '1px solid var(--mob-red)', borderRadius: '3px', padding: '1px 7px',
             }}>
               {item.characters.reduce((a: number, c: any) => a + (c.packs ? c.packs.length : 1), 0)} Scenepack{item.characters.reduce((a: number, c: any) => a + (c.packs ? c.packs.length : 1), 0) !== 1 ? 's' : ''}
             </span>

@@ -9,7 +9,7 @@ export default function HeroSection() {
       <div className="relative z-10 text-center px-4 w-full max-w-2xl mx-auto flex flex-col items-center gap-12">
         <motion.p
           initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.1 }}
-          style={{ fontFamily: '"IM Fell English", Georgia, serif', fontStyle: 'italic', color: '#d4c5a9', fontSize: 'clamp(1.4rem, 3.5vw, 2.1rem)', lineHeight: 1.4 }}
+          style={{ fontFamily: '"IM Fell English", Georgia, serif', fontStyle: 'italic', color: 'var(--mob-cream)', fontSize: 'clamp(1.4rem, 3.5vw, 2.1rem)', lineHeight: 1.4 }}
         >
           The #1 Place for Aesthetic Scenepacks.
         </motion.p>

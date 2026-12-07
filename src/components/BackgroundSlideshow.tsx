@@ -21,7 +21,7 @@ const DISPLAY_MS = 2000
 const FADE_MS = 800
 const DESKTOP_BREAKPOINT = 768
 
-export default function BackgroundSlideshow({ images, mobileBg = '#0d0a07' }: Props) {
+export default function BackgroundSlideshow({ images, mobileBg = 'var(--mob-bg)' }: Props) {
   const [order] = useState(() => shuffle(images))
   const [isDesktop, setIsDesktop] = useState(false)
   // Two layer indices — activeLayer alternates 0/1
@@ -93,7 +93,7 @@ export default function BackgroundSlideshow({ images, mobileBg = '#0d0a07' }: Pr
         />
       ))}
       {/* Fallback base color so there's never a white flash */}
-      <div style={{ position: 'absolute', inset: 0, background: '#0d0a07', zIndex: -1 }} />
+      <div style={{ position: 'absolute', inset: 0, background: 'var(--mob-bg)', zIndex: -1 }} />
     </div>
   )
 }

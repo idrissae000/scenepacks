@@ -4,19 +4,19 @@ import { motion } from 'framer-motion'
 import { comingSoon } from '@/data/coming-soon'
 
 const categoryColors: Record<string, string> = {
-  Show:  'rgba(94,27,33,0.5)',
+  Show:  'rgba(var(--mob-red-rgb),0.5)',
   Movie: 'rgba(30,40,80,0.5)',
   Game:  'rgba(60,30,10,0.5)',
 }
 const categoryBorders: Record<string, string> = {
-  Show:  '#5e1b21',
+  Show:  'var(--mob-red)',
   Movie: '#2a3a6a',
   Game:  '#5a2a0a',
 }
 
 export default function ComingSoonPage() {
   return (
-    <div className="pt-28 pb-20 px-4" style={{ background: '#0d0a07' }}>
+    <div className="pt-28 pb-20 px-4" style={{ background: 'var(--mob-bg)' }}>
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <motion.div
@@ -26,11 +26,11 @@ export default function ComingSoonPage() {
           className="text-center mb-14"
         >
           <div className="mob-label mb-3">In the Pipeline</div>
-          <h1 className="font-mobsters mb-4" style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', color: '#d4c5a9' }}>
+          <h1 className="font-mobsters mb-4" style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', color: 'var(--mob-cream)' }}>
             Coming Soon
           </h1>
           <div className="mob-divider max-w-[60px] mx-auto mb-4" />
-          <p className="text-sm font-fell italic" style={{ color: '#847464' }}>
+          <p className="text-sm font-fell italic" style={{ color: 'var(--mob-taupe)' }}>
             These packs are in the works. Check back soon.
           </p>
         </motion.div>
@@ -82,7 +82,7 @@ export default function ComingSoonPage() {
                       className="inline-block text-xs font-semibold"
                       style={{
                         background: categoryColors[item.category] || 'rgba(60,35,20,0.4)',
-                        border: `1px solid ${categoryBorders[item.category] || '#5e1b21'}`,
+                        border: `1px solid ${categoryBorders[item.category] || 'var(--mob-red)'}`,
                         color: '#a09080',
                         borderRadius: '4px',
                         padding: '2px 8px',

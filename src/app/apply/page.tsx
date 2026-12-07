@@ -9,7 +9,7 @@ type CreatorType = 'scenepack' | 'audio'
 
 const INPUT_STYLE: React.CSSProperties = {
   background: '#0f0b08',
-  border: '1px solid #3d1215',
+  border: '1px solid var(--mob-border)',
   borderRadius: '0.375rem',
   color: '#ffffff',
   fontFamily: 'Inter, system-ui, sans-serif',
@@ -21,7 +21,7 @@ const INPUT_STYLE: React.CSSProperties = {
 }
 
 const LABEL_STYLE: React.CSSProperties = {
-  color: '#d4c5a9',
+  color: 'var(--mob-cream)',
   fontFamily: 'Inter, system-ui, sans-serif',
   fontSize: '16px',
   fontWeight: 500,
@@ -30,7 +30,7 @@ const LABEL_STYLE: React.CSSProperties = {
 }
 
 const SUBTEXT_STYLE: React.CSSProperties = {
-  color: '#847464',
+  color: 'var(--mob-taupe)',
   fontFamily: 'Inter, system-ui, sans-serif',
   fontSize: '13px',
   marginTop: '-0.25rem',
@@ -87,7 +87,7 @@ export default function ApplyPage() {
         backgroundImage: 'linear-gradient(rgba(0,0,0,0.82), rgba(0,0,0,0.88)), url(/backgrounds/sopranos.jpg)',
         backgroundSize: 'cover',
         backgroundPosition: 'center',
-        backgroundColor: '#0d0a07',
+        backgroundColor: 'var(--mob-bg)',
       }} />
 
       <div className="min-h-screen pt-28 pb-20 px-4">
@@ -99,7 +99,7 @@ export default function ApplyPage() {
             <p className="mob-label mb-3">Creator Program</p>
             <h1 style={{
               fontFamily: '"Mobsters","Palatino Linotype",serif',
-              color: '#d4c5a9',
+              color: 'var(--mob-cream)',
               fontSize: 'clamp(2.8rem, 7vw, 3.8rem)',
               lineHeight: 1.1,
               marginBottom: '1rem',
@@ -109,7 +109,7 @@ export default function ApplyPage() {
             <p style={{
               fontFamily: '"IM Fell English", Georgia, serif',
               fontStyle: 'italic',
-              color: '#d4c5a9',
+              color: 'var(--mob-cream)',
               fontSize: '16px',
               lineHeight: 1.6,
             }}>
@@ -122,7 +122,7 @@ export default function ApplyPage() {
           <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.55, delay: 0.1 }}>
             {!isLoggedIn ? (
               <div className="text-center py-8">
-                <p style={{ color: '#847464', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '15px', marginBottom: '1.5rem' }}>
+                <p style={{ color: 'var(--mob-taupe)', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '15px', marginBottom: '1.5rem' }}>
                   You must log in with Discord to apply.
                 </p>
                 <button
@@ -142,15 +142,15 @@ export default function ApplyPage() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={session.user.image} alt="avatar" className="w-9 h-9 rounded-full" />
                   )}
-                  <span style={{ color: '#d4c5a9', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '15px' }}>
+                  <span style={{ color: 'var(--mob-cream)', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '15px' }}>
                     Logged in as <strong>{session.user?.name}</strong>
                   </span>
                 </div>
                 <button
                   onClick={() => signOut()}
-                  style={{ color: '#847464', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '13px', cursor: 'pointer', background: 'none', border: 'none' }}
-                  onMouseEnter={e => (e.currentTarget.style.color = '#d4c5a9')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '#847464')}
+                  style={{ color: 'var(--mob-taupe)', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '13px', cursor: 'pointer', background: 'none', border: 'none' }}
+                  onMouseEnter={e => (e.currentTarget.style.color = 'var(--mob-cream)')}
+                  onMouseLeave={e => (e.currentTarget.style.color = 'var(--mob-taupe)')}
                 >
                   Log out
                 </button>
@@ -174,9 +174,9 @@ export default function ApplyPage() {
                       fontWeight: 600,
                       fontSize: '15px',
                       border: '2px solid',
-                      borderColor: creatorType === t ? '#5e1b21' : '#3d1215',
-                      background: creatorType === t ? 'rgba(94,27,33,0.25)' : 'rgba(15,11,8,0.6)',
-                      color: '#d4c5a9',
+                      borderColor: creatorType === t ? 'var(--mob-red)' : 'var(--mob-border)',
+                      background: creatorType === t ? 'rgba(var(--mob-red-rgb),0.25)' : 'rgba(15,11,8,0.6)',
+                      color: 'var(--mob-cream)',
                       cursor: 'pointer',
                     }}
                   >
@@ -202,11 +202,11 @@ export default function ApplyPage() {
                       ? 'e.g. aesthetic, sad, mixed, dark, cinematic...'
                       : 'Describe your style, genres, vibe...'}
                     className="apply-input" style={{ ...INPUT_STYLE, resize: 'vertical' }}
-                    onFocus={e => e.currentTarget.style.borderColor = '#5e1b21'}
-                    onBlur={e => e.currentTarget.style.borderColor = '#3d1215'}
+                    onFocus={e => e.currentTarget.style.borderColor = 'var(--mob-red)'}
+                    onBlur={e => e.currentTarget.style.borderColor = 'var(--mob-border)'}
                     required
                   />
-                  <p style={{ color: '#847464', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '13px', marginTop: '0.35rem', textAlign: 'right' }}>{q1.length}/500</p>
+                  <p style={{ color: 'var(--mob-taupe)', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '13px', marginTop: '0.35rem', textAlign: 'right' }}>{q1.length}/500</p>
                 </div>
 
                 {/* Q2 */}
@@ -230,8 +230,8 @@ export default function ApplyPage() {
                       ? 'Google Drive, YouTube, TikTok link etc.'
                       : 'Paste your audio link here'}
                     className="apply-input" style={INPUT_STYLE}
-                    onFocus={e => e.currentTarget.style.borderColor = '#5e1b21'}
-                    onBlur={e => e.currentTarget.style.borderColor = '#3d1215'}
+                    onFocus={e => e.currentTarget.style.borderColor = 'var(--mob-red)'}
+                    onBlur={e => e.currentTarget.style.borderColor = 'var(--mob-border)'}
                     required
                   />
                 </div>
@@ -240,7 +240,7 @@ export default function ApplyPage() {
                 {creatorType === 'audio' && (
                   <div>
                     <label style={LABEL_STYLE}>
-                      Share a second audio sample <span style={{ color: '#847464', fontWeight: 400 }}>(optional)</span>
+                      Share a second audio sample <span style={{ color: 'var(--mob-taupe)', fontWeight: 400 }}>(optional)</span>
                     </label>
                     <input
                       type="text"
@@ -249,8 +249,8 @@ export default function ApplyPage() {
                       maxLength={500}
                       placeholder="Paste second audio link here"
                       className="apply-input" style={INPUT_STYLE}
-                      onFocus={e => e.currentTarget.style.borderColor = '#5e1b21'}
-                      onBlur={e => e.currentTarget.style.borderColor = '#3d1215'}
+                      onFocus={e => e.currentTarget.style.borderColor = 'var(--mob-red)'}
+                      onBlur={e => e.currentTarget.style.borderColor = 'var(--mob-border)'}
                     />
                   </div>
                 )}
@@ -270,14 +270,14 @@ export default function ApplyPage() {
                       <p style={{ color: '#c9a84c', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 700, fontSize: '14px', marginBottom: '0.3rem' }}>
                         Google Drive link detected
                       </p>
-                      <p style={{ color: '#d4c5a9', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '13px', lineHeight: 1.55, margin: 0 }}>
+                      <p style={{ color: 'var(--mob-cream)', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '13px', lineHeight: 1.55, margin: 0 }}>
                         Make sure your sharing settings are set to{' '}
                         <strong style={{ color: '#c9a84c' }}>"Anyone with the link"</strong>{' '}
                         and the role is set to{' '}
                         <strong style={{ color: '#c9a84c' }}>"Viewer"</strong>
                         {' '}— otherwise we won't be able to open it.
                         <br />
-                        <span style={{ color: '#847464', fontSize: '12px' }}>
+                        <span style={{ color: 'var(--mob-taupe)', fontSize: '12px' }}>
                           In Google Drive: right-click file → Share → Change to Anyone with the link → Viewer → Copy link
                         </span>
                       </p>
@@ -299,8 +299,8 @@ export default function ApplyPage() {
                     fontFamily: 'Inter, system-ui, sans-serif',
                     fontWeight: 700,
                     fontSize: '1rem',
-                    background: canSubmit ? '#5e1b21' : 'rgba(94,27,33,0.3)',
-                    color: canSubmit ? '#d4c5a9' : '#6a5040',
+                    background: canSubmit ? 'var(--mob-red)' : 'rgba(var(--mob-red-rgb),0.3)',
+                    color: canSubmit ? 'var(--mob-cream)' : '#6a5040',
                     border: 'none',
                     cursor: canSubmit ? 'pointer' : 'not-allowed',
                     letterSpacing: '0.03em',
@@ -312,7 +312,7 @@ export default function ApplyPage() {
                   <p style={{
                     fontFamily: '"IM Fell English", Georgia, serif',
                     fontSize: '12px',
-                    color: '#847464',
+                    color: 'var(--mob-taupe)',
                     textAlign: 'center',
                     margin: 0,
                   }}>
@@ -332,7 +332,7 @@ export default function ApplyPage() {
               <div style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>✓</div>
               <h2 style={{
                 fontFamily: '"Mobsters","Palatino Linotype",serif',
-                color: '#d4c5a9',
+                color: 'var(--mob-cream)',
                 fontSize: '2rem',
                 marginBottom: '1rem',
               }}>
@@ -341,7 +341,7 @@ export default function ApplyPage() {
               <p style={{
                 fontFamily: '"IM Fell English", Georgia, serif',
                 fontStyle: 'italic',
-                color: '#d4c5a9',
+                color: 'var(--mob-cream)',
                 fontSize: '16px',
                 lineHeight: 1.6,
                 marginBottom: '2rem',
@@ -350,7 +350,7 @@ export default function ApplyPage() {
               </p>
               <Link href="/"
                 className="inline-block px-8 py-3 rounded-sm transition-all duration-200 hover:brightness-110"
-                style={{ background: '#5e1b21', color: '#d4c5a9', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600 }}>
+                style={{ background: 'var(--mob-red)', color: 'var(--mob-cream)', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600 }}>
                 Back to Home
               </Link>
             </motion.div>

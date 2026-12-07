@@ -18,11 +18,11 @@ export default function MoviesClient({ images }: { images: string[] }) {
             className="text-center mb-14"
           >
             <div className="mob-label mb-3">The Collection</div>
-            <h1 className="font-mobsters mb-4" style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', color: '#d4c5a9' }}>
+            <h1 className="font-mobsters mb-4" style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', color: 'var(--mob-cream)' }}>
               Movies
             </h1>
             <div className="mob-divider max-w-[60px] mx-auto mb-4" />
-            <p className="text-sm" style={{ color: '#847464' }}>
+            <p className="text-sm" style={{ color: 'var(--mob-taupe)' }}>
               {movies.length} franchises &middot; {movies.reduce((a: number, m: any) => a + m.characters.reduce((b: number, c: any) => b + (c.packs ? c.packs.length : 1), 0), 0)} scenepacks
             </p>
           </motion.div>
@@ -54,14 +54,14 @@ export default function MoviesClient({ images }: { images: string[] }) {
                     </div>
 
                     <div className="p-5">
-                      <h2 className="font-mobsters leading-tight" style={{ color: '#d4c5a9', fontSize: '1.45rem' }}>
+                      <h2 className="font-mobsters leading-tight" style={{ color: 'var(--mob-cream)', fontSize: '1.45rem' }}>
                         {movie.name}
                       </h2>
                       <div className="mt-2 mb-3">
                         <span className="inline-block text-sm font-semibold" style={{
                           color: '#e8dcc4',
-                          background: 'rgba(94,27,33,0.45)',
-                          border: '1px solid #5e1b21',
+                          background: 'rgba(var(--mob-red-rgb),0.45)',
+                          border: '1px solid var(--mob-red)',
                           borderRadius: '4px',
                           padding: '3px 10px',
                           letterSpacing: '0.03em',

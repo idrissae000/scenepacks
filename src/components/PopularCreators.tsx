@@ -14,7 +14,7 @@ function CreatorCard({ creator }: { creator: CreatorWithAvatar }) {
         className="rounded-md overflow-hidden transition-all duration-200"
         style={{
           background: '#0f0b08',
-          border: '1px solid #5e1b21',
+          border: '1px solid var(--mob-red)',
           padding: '1.25rem',
           display: 'flex',
           alignItems: 'center',
@@ -28,7 +28,7 @@ function CreatorCard({ creator }: { creator: CreatorWithAvatar }) {
         }}
         onMouseLeave={e => {
           const el = e.currentTarget as HTMLElement
-          el.style.borderColor = '#5e1b21'
+          el.style.borderColor = 'var(--mob-red)'
           el.style.filter = 'brightness(1)'
         }}
       >
@@ -42,14 +42,14 @@ function CreatorCard({ creator }: { creator: CreatorWithAvatar }) {
               alt={creator.name}
               width={52}
               height={52}
-              style={{ borderRadius: '50%', border: '2px solid #5e1b21', objectFit: 'cover' }}
+              style={{ borderRadius: '50%', border: '2px solid var(--mob-red)', objectFit: 'cover' }}
               onError={e => {
                 const img = e.target as HTMLImageElement
                 img.style.display = 'none'
                 const parent = img.parentElement
                 if (parent) {
                   const fallback = document.createElement('div')
-                  fallback.style.cssText = 'width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2a1410,#5e1b21);border:2px solid #5e1b21;display:flex;align-items:center;justify-content:center;color:#d4c5a9;font-weight:700;font-size:1.1rem'
+                  fallback.style.cssText = 'width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#2a1410,var(--mob-red));border:2px solid var(--mob-red);display:flex;align-items:center;justify-content:center;color:var(--mob-cream);font-weight:700;font-size:1.1rem'
                   fallback.textContent = creator.name[0]
                   parent.appendChild(fallback)
                 }
@@ -61,14 +61,14 @@ function CreatorCard({ creator }: { creator: CreatorWithAvatar }) {
           <div style={{ minWidth: 0 }}>
             <div style={{
               fontFamily: '"Mobsters","Palatino Linotype",serif',
-              color: '#d4c5a9', fontSize: '1.05rem', lineHeight: 1.1,
+              color: 'var(--mob-cream)', fontSize: '1.05rem', lineHeight: 1.1,
             }}>
               {creator.name}
             </div>
-            <div style={{ color: '#847464', fontSize: '0.72rem', marginTop: '0.2rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
+            <div style={{ color: 'var(--mob-taupe)', fontSize: '0.72rem', marginTop: '0.2rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
               {creator.role}
             </div>
-            <div style={{ color: '#847464', fontSize: '0.72rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
+            <div style={{ color: 'var(--mob-taupe)', fontSize: '0.72rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
               {creator.totalPacks} Scenepack{creator.totalPacks !== 1 ? 's' : ''}
             </div>
             {/* TikTok */}
@@ -77,7 +77,7 @@ function CreatorCard({ creator }: { creator: CreatorWithAvatar }) {
               target="_blank"
               rel="noopener noreferrer"
               onClick={e => e.stopPropagation()}
-              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '0.35rem', color: '#d4c5a9', fontSize: '0.7rem', fontFamily: 'Inter, system-ui, sans-serif', opacity: 0.7 }}
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '0.35rem', color: 'var(--mob-cream)', fontSize: '0.7rem', fontFamily: 'Inter, system-ui, sans-serif', opacity: 0.7 }}
               onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
               onMouseLeave={e => (e.currentTarget.style.opacity = '0.7')}
             >
@@ -127,7 +127,7 @@ export default function PopularCreators({ creators }: PopularCreatorsProps) {
     <section className="px-4 pb-20">
       <div className="mx-auto max-w-7xl">
         <div className="text-center mb-8">
-          <h2 style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#d4c5a9', fontSize: '2rem' }}>
+          <h2 style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', fontSize: '2rem' }}>
             Popular Creators
           </h2>
           <div className="divider-stain max-w-[60px] mx-auto mt-3" />

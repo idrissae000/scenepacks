@@ -23,7 +23,7 @@ function FranchiseCard({ franchise }: { franchise: CreatorFranchise }) {
     <Link href={`/${typeLabel}/${franchise.slug}`} className="block group">
       <div
         className="rounded-lg overflow-hidden transition-all duration-200"
-        style={{ background: '#0f0b08', border: '1px solid #5e1b21' }}
+        style={{ background: '#0f0b08', border: '1px solid var(--mob-red)' }}
         onMouseEnter={e => {
           const el = e.currentTarget as HTMLElement
           el.style.borderColor = '#e55c35'
@@ -31,7 +31,7 @@ function FranchiseCard({ franchise }: { franchise: CreatorFranchise }) {
         }}
         onMouseLeave={e => {
           const el = e.currentTarget as HTMLElement
-          el.style.borderColor = '#5e1b21'
+          el.style.borderColor = 'var(--mob-red)'
           el.style.filter = 'brightness(1)'
         }}
       >
@@ -43,10 +43,10 @@ function FranchiseCard({ franchise }: { franchise: CreatorFranchise }) {
           onError={e => { (e.target as HTMLImageElement).style.display = 'none' }}
         />
         <div style={{ padding: '0.75rem 1rem' }}>
-          <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#d4c5a9', fontSize: '1rem' }}>
+          <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1rem' }}>
             {franchise.name}
           </div>
-          <div style={{ color: '#847464', fontSize: '0.75rem', fontFamily: 'Inter, system-ui, sans-serif', marginTop: '0.2rem' }}>
+          <div style={{ color: 'var(--mob-taupe)', fontSize: '0.75rem', fontFamily: 'Inter, system-ui, sans-serif', marginTop: '0.2rem' }}>
             {franchise.packCount} Scenepack{franchise.packCount !== 1 ? 's' : ''}
           </div>
         </div>
@@ -74,15 +74,15 @@ function CreatorSidebar({ creator, avatar }: { creator: CreatorWithStats; avatar
           alt={creator.name}
           width={96}
           height={96}
-          style={{ borderRadius: '50%', border: '3px solid #d4c5a9', objectFit: 'cover' }}
+          style={{ borderRadius: '50%', border: '3px solid var(--mob-cream)', objectFit: 'cover' }}
         />
       ) : (
         <div style={{
           width: 96, height: 96, borderRadius: '50%',
-          background: 'linear-gradient(135deg, #2a1410, #5e1b21)',
-          border: '3px solid #d4c5a9',
+          background: 'linear-gradient(135deg, #2a1410, var(--mob-red))',
+          border: '3px solid var(--mob-cream)',
           display: 'flex', alignItems: 'center', justifyContent: 'center',
-          color: '#d4c5a9', fontWeight: 700, fontSize: '2rem',
+          color: 'var(--mob-cream)', fontWeight: 700, fontSize: '2rem',
           fontFamily: '"Mobsters","Palatino Linotype",serif',
         }}>
           {creator.name[0]}
@@ -91,10 +91,10 @@ function CreatorSidebar({ creator, avatar }: { creator: CreatorWithStats; avatar
 
       {/* Name + meta */}
       <div style={{ textAlign: 'center' }}>
-        <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#d4c5a9', fontSize: '1.4rem', lineHeight: 1.15 }}>
+        <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1.4rem', lineHeight: 1.15 }}>
           {creator.name}
         </div>
-        <div style={{ color: '#847464', fontSize: '0.75rem', fontFamily: 'Inter, system-ui, sans-serif', marginTop: '0.2rem' }}>
+        <div style={{ color: 'var(--mob-taupe)', fontSize: '0.75rem', fontFamily: 'Inter, system-ui, sans-serif', marginTop: '0.2rem' }}>
           {creator.role}
         </div>
         <div style={{ color: '#5e4030', fontSize: '0.72rem', fontFamily: 'Inter, system-ui, sans-serif', marginTop: '0.1rem' }}>
@@ -112,12 +112,12 @@ function CreatorSidebar({ creator, avatar }: { creator: CreatorWithStats; avatar
           style={{
             display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px',
             padding: '0.55rem 0', borderRadius: '6px', width: '100%',
-            background: '#0f0b08', border: '1px solid #5e1b21',
-            color: '#d4c5a9', fontSize: '0.78rem', fontFamily: 'Inter, system-ui, sans-serif',
+            background: '#0f0b08', border: '1px solid var(--mob-red)',
+            color: 'var(--mob-cream)', fontSize: '0.78rem', fontFamily: 'Inter, system-ui, sans-serif',
             fontWeight: 600, textDecoration: 'none', transition: 'border-color 0.15s, color 0.15s',
           }}
           onMouseEnter={e => { (e.currentTarget as HTMLElement).style.borderColor = '#e55c35' }}
-          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = '#5e1b21' }}
+          onMouseLeave={e => { (e.currentTarget as HTMLElement).style.borderColor = 'var(--mob-red)' }}
         >
           <TikTokIcon />
           Credit Link
@@ -153,7 +153,7 @@ function CreatorSidebar({ creator, avatar }: { creator: CreatorWithStats; avatar
             color: '#5e4030', fontFamily: 'Inter, system-ui, sans-serif',
             fontSize: '0.75rem', display: 'inline-flex', alignItems: 'center', gap: '0.3rem',
           }}
-          onMouseEnter={e => (e.currentTarget.style.color = '#847464')}
+          onMouseEnter={e => (e.currentTarget.style.color = 'var(--mob-taupe)')}
           onMouseLeave={e => (e.currentTarget.style.color = '#5e4030')}
         >
           ← All Creators
@@ -169,14 +169,14 @@ export default function CreatorPageClient({ slug, bannerUrl }: { slug: string; b
 
   if (!creator) {
     return (
-      <main className="min-h-screen flex items-center justify-center" style={{ background: '#0d0a07' }}>
-        <div style={{ color: '#847464', fontFamily: 'Inter, system-ui, sans-serif' }}>Creator not found.</div>
+      <main className="min-h-screen flex items-center justify-center" style={{ background: 'var(--mob-bg)' }}>
+        <div style={{ color: 'var(--mob-taupe)', fontFamily: 'Inter, system-ui, sans-serif' }}>Creator not found.</div>
       </main>
     )
   }
 
   return (
-    <main className="min-h-screen" style={{ background: '#0d0a07' }}>
+    <main className="min-h-screen" style={{ background: 'var(--mob-bg)' }}>
       <div className="mx-auto max-w-7xl px-4" style={{ paddingTop: '7rem', paddingBottom: '4rem' }}>
         <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
           {/* Left sidebar */}
@@ -187,7 +187,7 @@ export default function CreatorPageClient({ slug, bannerUrl }: { slug: string; b
             <div style={{ paddingBottom: '1.25rem', marginBottom: '1.5rem', borderBottom: '1px solid #2a1410' }}>
               <h2 style={{
                 fontFamily: '"IM Fell English", Georgia, serif',
-                color: '#d4c5a9',
+                color: 'var(--mob-cream)',
                 fontSize: '1.8rem',
                 marginBottom: '0.5rem',
               }}>
@@ -197,7 +197,7 @@ export default function CreatorPageClient({ slug, bannerUrl }: { slug: string; b
             </div>
 
             {creator.franchises.length === 0 ? (
-              <p style={{ color: '#847464', fontFamily: 'Inter, system-ui, sans-serif' }}>No scenepacks yet.</p>
+              <p style={{ color: 'var(--mob-taupe)', fontFamily: 'Inter, system-ui, sans-serif' }}>No scenepacks yet.</p>
             ) : (
               <div style={{
                 display: 'grid',

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 
 export default function RequestPage() {
   return (
-    <div className="pt-28 pb-20 px-4" style={{ background: '#0d0a07' }}>
+    <div className="pt-28 pb-20 px-4" style={{ background: 'var(--mob-bg)' }}>
       <div className="mx-auto max-w-2xl">
         {/* Header */}
         <motion.div
@@ -14,7 +14,7 @@ export default function RequestPage() {
           className="text-center mb-16"
         >
           <div className="mob-label mb-3">Make Your Move</div>
-          <h1 className="font-mobsters mb-4" style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', color: '#d4c5a9' }}>
+          <h1 className="font-mobsters mb-4" style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', color: 'var(--mob-cream)' }}>
             Request a Pack
           </h1>
           <div className="mob-divider max-w-[60px] mx-auto" />
@@ -28,23 +28,23 @@ export default function RequestPage() {
           className="rounded-sm overflow-hidden"
           style={{
             background: '#0e0c08',
-            border: '1px solid rgba(94,27,33,0.35)',
-            boxShadow: '0 8px 48px rgba(94,27,33,0.18)',
+            border: '1px solid rgba(var(--mob-red-rgb),0.35)',
+            boxShadow: '0 8px 48px rgba(var(--mob-red-rgb),0.18)',
           }}
         >
-          <div className="h-1" style={{ background: 'linear-gradient(90deg, #5e1b21, #e55c35)' }} />
+          <div className="h-1" style={{ background: 'linear-gradient(90deg, var(--mob-red), #e55c35)' }} />
 
           <div className="p-8">
             <div className="mb-2">
               <div className="mob-label mb-1.5">Community</div>
-              <h2 className="font-fell italic" style={{ fontSize: '2.1rem', color: '#d4c5a9' }}>
+              <h2 className="font-fell italic" style={{ fontSize: '2.1rem', color: 'var(--mob-cream)' }}>
                 The Waiting Room
               </h2>
             </div>
 
             <div className="mob-divider mb-6" />
 
-            <p className="text-sm leading-relaxed mb-8 font-fell italic" style={{ color: '#847464' }}>
+            <p className="text-sm leading-relaxed mb-8 font-fell italic" style={{ color: 'var(--mob-taupe)' }}>
               Free requests go through Discord. I get to them when I get to them.
               No guarantees on timing — but I try to get to everyone eventually.
             </p>
@@ -55,13 +55,13 @@ export default function RequestPage() {
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-2 w-full py-4 rounded-sm transition-all duration-200 text-base font-bold tracking-wider uppercase"
               style={{
-                background: 'linear-gradient(135deg, #3d1419, #5e1b21)',
-                color: '#d4c5a9',
-                border: '1px solid rgba(94,27,33,0.4)',
+                background: 'linear-gradient(135deg, #3d1419, var(--mob-red))',
+                color: 'var(--mob-cream)',
+                border: '1px solid rgba(var(--mob-red-rgb),0.4)',
                 fontFamily: 'Inter, system-ui, sans-serif',
               }}
               onMouseEnter={(e) => e.currentTarget.style.borderColor = 'rgba(229,92,53,0.5)'}
-              onMouseLeave={(e) => e.currentTarget.style.borderColor = 'rgba(94,27,33,0.4)'}
+              onMouseLeave={(e) => e.currentTarget.style.borderColor = 'rgba(var(--mob-red-rgb),0.4)'}
             >
               <DiscordIcon /> Join Discord to Request
             </a>

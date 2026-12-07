@@ -51,7 +51,7 @@ export default function DmcaPage() {
       {/* Background */}
       <div className="fixed inset-0 pointer-events-none" style={{
         zIndex: -1,
-        background: 'linear-gradient(to bottom, #100a06 0%, #0d0a07 100%)',
+        background: 'linear-gradient(to bottom, #100a06 0%, var(--mob-bg) 100%)',
       }} />
 
       <div className="min-h-screen pt-28 pb-20 px-4">
@@ -63,7 +63,7 @@ export default function DmcaPage() {
             <p className="mob-label mb-3">Legal</p>
             <h1 style={{
               fontFamily: '"Mobsters","Palatino Linotype",serif',
-              color: '#d4c5a9',
+              color: 'var(--mob-cream)',
               fontSize: 'clamp(2rem, 6vw, 3rem)',
               lineHeight: 1.1,
               marginBottom: '0.75rem',
@@ -73,7 +73,7 @@ export default function DmcaPage() {
             <p style={{
               fontFamily: '"IM Fell English", Georgia, serif',
               fontStyle: 'italic',
-              color: '#847464',
+              color: 'var(--mob-taupe)',
               fontSize: '1rem',
               lineHeight: 1.6,
             }}>
@@ -93,14 +93,14 @@ export default function DmcaPage() {
               >
                 <h2 style={{
                   fontFamily: '"Mobsters","Palatino Linotype",serif',
-                  color: '#d4c5a9',
+                  color: 'var(--mob-cream)',
                   fontSize: '1.35rem',
                   marginBottom: '0.75rem',
                 }}>
                   {s.heading}
                 </h2>
                 <div style={{
-                  borderLeft: '2px solid #3d1215',
+                  borderLeft: '2px solid var(--mob-border)',
                   paddingLeft: '1.25rem',
                 }}>
                   {s.body.split('\n\n').map((para, j) => (

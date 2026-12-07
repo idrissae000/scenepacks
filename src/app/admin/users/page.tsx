@@ -101,8 +101,8 @@ export default function AdminPage() {
 
   if (status === 'loading' || loading) {
     return (
-      <div style={{ minHeight: '100vh', background: '#0d0a07', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ color: '#847464', fontFamily: 'Inter, sans-serif', fontSize: '0.9rem' }}>Loading admin…</div>
+      <div style={{ minHeight: '100vh', background: 'var(--mob-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ color: 'var(--mob-taupe)', fontFamily: 'Inter, sans-serif', fontSize: '0.9rem' }}>Loading admin…</div>
       </div>
     )
   }
@@ -130,22 +130,22 @@ export default function AdminPage() {
     .filter(a => !charSearch || a.label?.toLowerCase().includes(charSearch.toLowerCase()))
 
   const S = {
-    page: { minHeight: '100vh', background: '#0d0a07', color: '#d4c5a9', padding: '7rem 1.5rem 4rem', fontFamily: 'Inter, system-ui, sans-serif' } as React.CSSProperties,
+    page: { minHeight: '100vh', background: 'var(--mob-bg)', color: 'var(--mob-cream)', padding: '7rem 1.5rem 4rem', fontFamily: 'Inter, system-ui, sans-serif' } as React.CSSProperties,
     inner: { maxWidth: '1200px', margin: '0 auto' } as React.CSSProperties,
-    h1: { fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '2.2rem', color: '#d4c5a9', lineHeight: 1 } as React.CSSProperties,
-    h2: { fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.35rem', color: '#d4c5a9', marginBottom: '1rem' } as React.CSSProperties,
+    h1: { fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '2.2rem', color: 'var(--mob-cream)', lineHeight: 1 } as React.CSSProperties,
+    h2: { fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.35rem', color: 'var(--mob-cream)', marginBottom: '1rem' } as React.CSSProperties,
     card: { background: '#120a06', border: '1px solid #2a1410', borderRadius: '8px', padding: '1.25rem 1.5rem' } as React.CSSProperties,
     table: { width: '100%', borderCollapse: 'collapse' as const, minWidth: '600px' },
-    th: { padding: '10px 14px', textAlign: 'left' as const, fontSize: '0.7rem', textTransform: 'uppercase' as const, letterSpacing: '0.08em', color: '#5e1b21', borderBottom: '1px solid #2a1410', background: '#160c08' },
+    th: { padding: '10px 14px', textAlign: 'left' as const, fontSize: '0.7rem', textTransform: 'uppercase' as const, letterSpacing: '0.08em', color: 'var(--mob-red)', borderBottom: '1px solid #2a1410', background: '#160c08' },
     td: { padding: '10px 14px', fontSize: '0.82rem', borderBottom: '1px solid #1a0f0a' },
-    input: { background: '#160c08', border: '1px solid #2a1410', borderRadius: '4px', color: '#d4c5a9', padding: '6px 12px', fontSize: '0.82rem', outline: 'none', width: '100%' } as React.CSSProperties,
+    input: { background: '#160c08', border: '1px solid #2a1410', borderRadius: '4px', color: 'var(--mob-cream)', padding: '6px 12px', fontSize: '0.82rem', outline: 'none', width: '100%' } as React.CSSProperties,
   }
 
   const tabStyle = (t: Tab) => ({
     padding: '8px 18px', borderRadius: '4px', fontSize: '0.8rem', fontWeight: 600,
     cursor: 'pointer', border: 'none', letterSpacing: '0.04em',
-    background: tab === t ? '#5e1b21' : 'transparent',
-    color: tab === t ? '#fff' : '#847464',
+    background: tab === t ? 'var(--mob-red)' : 'transparent',
+    color: tab === t ? '#fff' : 'var(--mob-taupe)',
     transition: 'all 0.15s',
   } as React.CSSProperties)
 
@@ -155,7 +155,7 @@ export default function AdminPage() {
       <span style={{
         fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: '3px',
         background: isDiscord ? 'rgba(88,101,242,0.2)' : 'rgba(212,197,169,0.12)',
-        color: isDiscord ? '#7289da' : '#d4c5a9',
+        color: isDiscord ? '#7289da' : 'var(--mob-cream)',
         border: `1px solid ${isDiscord ? '#5865F2' : '#3a2a1a'}`,
       }}>
         {isDiscord ? 'Discord' : method === 'web' ? 'Web DL' : method}
@@ -165,7 +165,7 @@ export default function AdminPage() {
 
   const StatCard = ({ label, value, sub }: { label: string; value: string | number; sub?: string }) => (
     <div style={{ ...S.card, flex: 1 }}>
-      <div style={{ fontSize: '0.7rem', color: '#847464', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.4rem' }}>{label}</div>
+      <div style={{ fontSize: '0.7rem', color: 'var(--mob-taupe)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.4rem' }}>{label}</div>
       <div style={{ fontSize: '1.8rem', fontWeight: 700, color: '#e55c35', lineHeight: 1 }}>{typeof value === 'number' ? formatCount(value) : value}</div>
       {sub && <div style={{ fontSize: '0.72rem', color: '#5e4030', marginTop: '0.3rem' }}>{sub}</div>}
     </div>
@@ -179,14 +179,14 @@ export default function AdminPage() {
         <div style={{ marginBottom: '2rem', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
             <h1 style={S.h1}>Admin</h1>
-            <p style={{ color: '#847464', marginTop: '0.4rem', fontSize: '0.8rem' }}>
+            <p style={{ color: 'var(--mob-taupe)', marginTop: '0.4rem', fontSize: '0.8rem' }}>
               idrissscenes.com · internal
               {lastRefresh && <span> · refreshed {lastRefresh.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}</span>}
             </p>
           </div>
           <button
             onClick={fetchAll}
-            style={{ background: '#1a0f0a', border: '1px solid #3a1a10', color: '#d4c5a9', borderRadius: '4px', padding: '7px 16px', fontSize: '0.78rem', cursor: 'pointer', letterSpacing: '0.04em' }}
+            style={{ background: '#1a0f0a', border: '1px solid #3a1a10', color: 'var(--mob-cream)', borderRadius: '4px', padding: '7px 16px', fontSize: '0.78rem', cursor: 'pointer', letterSpacing: '0.04em' }}
           >
             ↻ Refresh
           </button>
@@ -217,7 +217,7 @@ export default function AdminPage() {
             {/* Method split bar */}
             {totalDownloads > 0 && (
               <div style={S.card}>
-                <div style={{ fontSize: '0.75rem', color: '#847464', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Discord vs Web Download split</div>
+                <div style={{ fontSize: '0.75rem', color: 'var(--mob-taupe)', marginBottom: '0.75rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Discord vs Web Download split</div>
                 <div style={{ display: 'flex', borderRadius: '4px', overflow: 'hidden', height: '28px' }}>
                   <div style={{ flex: totalDiscord, background: '#5865F2', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.7rem', color: '#fff', fontWeight: 700, minWidth: totalDiscord ? '40px' : 0 }}>
                     {totalDiscord > 0 && `${Math.round(totalDiscord / totalDownloads * 100)}%`}
@@ -229,7 +229,7 @@ export default function AdminPage() {
                     <div style={{ flex: totalDownloads - totalDiscord - totalWeb, background: '#3a2a1a', minWidth: '30px' }} />
                   )}
                 </div>
-                <div style={{ display: 'flex', gap: '1.5rem', marginTop: '0.6rem', fontSize: '0.72rem', color: '#847464' }}>
+                <div style={{ display: 'flex', gap: '1.5rem', marginTop: '0.6rem', fontSize: '0.72rem', color: 'var(--mob-taupe)' }}>
                   <span style={{ color: '#7289da' }}>■ Discord: {formatCount(totalDiscord)}</span>
                   <span style={{ color: '#e55c35' }}>■ Web DL: {formatCount(totalWeb)}</span>
                   {totalDownloads - totalDiscord - totalWeb > 0 && <span>■ Pre-tracking: {formatCount(totalDownloads - totalDiscord - totalWeb)}</span>}
@@ -256,7 +256,7 @@ export default function AdminPage() {
                         <td style={{ ...S.td, color: '#e8dcc4', fontWeight: 500 }}>
                           {e.label}
                           {(e as any).pack_label && (
-                            <span style={{ color: '#847464', fontWeight: 400, fontSize: '0.75rem' }}> — {(e as any).pack_label}</span>
+                            <span style={{ color: 'var(--mob-taupe)', fontWeight: 400, fontSize: '0.75rem' }}> — {(e as any).pack_label}</span>
                           )}
                         </td>
                         <td style={S.td}>{methodBadge(e.method)}</td>
@@ -265,11 +265,11 @@ export default function AdminPage() {
                             ? <span style={{ color: '#c9a84c' }}>{e.username}</span>
                             : <span style={{ color: '#3a2a1a' }}>—</span>}
                         </td>
-                        <td style={{ ...S.td, textAlign: 'right', color: '#847464', whiteSpace: 'nowrap' }}>{fmtShort(e.created_at)}</td>
+                        <td style={{ ...S.td, textAlign: 'right', color: 'var(--mob-taupe)', whiteSpace: 'nowrap' }}>{fmtShort(e.created_at)}</td>
                       </tr>
                     ))}
                     {events.length === 0 && (
-                      <tr><td colSpan={4} style={{ ...S.td, textAlign: 'center', color: '#847464', padding: '2rem' }}>No events yet</td></tr>
+                      <tr><td colSpan={4} style={{ ...S.td, textAlign: 'center', color: 'var(--mob-taupe)', padding: '2rem' }}>No events yet</td></tr>
                     )}
                   </tbody>
                 </table>
@@ -293,7 +293,7 @@ export default function AdminPage() {
                   <tbody>
                     {charRows.slice(0, 10).map((a, i) => (
                       <tr key={a.slug} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.015)' }}>
-                        <td style={{ ...S.td, color: '#5e1b21', width: '36px' }}>{i + 1}</td>
+                        <td style={{ ...S.td, color: 'var(--mob-red)', width: '36px' }}>{i + 1}</td>
                         <td style={{ ...S.td, color: '#e8dcc4', fontWeight: 500 }}>{a.label}</td>
                         <td style={{ ...S.td, textAlign: 'right', color: '#7289da' }}>{a.discord_downloads ?? 0}</td>
                         <td style={{ ...S.td, textAlign: 'right', color: '#c9a84c' }}>{a.web_downloads ?? 0}</td>
@@ -323,8 +323,8 @@ export default function AdminPage() {
                 {(['all', 'discord', 'web'] as const).map(f => (
                   <button key={f} onClick={() => setEventFilter(f)} style={{
                     padding: '6px 14px', borderRadius: '4px', fontSize: '0.75rem', fontWeight: 600, cursor: 'pointer', border: 'none',
-                    background: eventFilter === f ? '#5e1b21' : '#1a0f0a',
-                    color: eventFilter === f ? '#fff' : '#847464',
+                    background: eventFilter === f ? 'var(--mob-red)' : '#1a0f0a',
+                    color: eventFilter === f ? '#fff' : 'var(--mob-taupe)',
                   }}>
                     {f === 'all' ? 'All' : f === 'discord' ? 'Discord' : 'Web DL'}
                   </button>
@@ -350,7 +350,7 @@ export default function AdminPage() {
                       <td style={{ ...S.td, color: '#e8dcc4', fontWeight: 500 }}>
                         {e.label}
                         {(e as any).pack_label && (
-                          <span style={{ color: '#847464', fontWeight: 400, fontSize: '0.75rem' }}> — {(e as any).pack_label}</span>
+                          <span style={{ color: 'var(--mob-taupe)', fontWeight: 400, fontSize: '0.75rem' }}> — {(e as any).pack_label}</span>
                         )}
                       </td>
                       <td style={S.td}>{methodBadge(e.method)}</td>
@@ -360,11 +360,11 @@ export default function AdminPage() {
                       <td style={{ ...S.td, color: e.username ? '#c9a84c' : '#2a1a10' }}>
                         {e.username ?? 'anonymous'}
                       </td>
-                      <td style={{ ...S.td, textAlign: 'right', color: '#847464', whiteSpace: 'nowrap' }}>{fmt(e.created_at)}</td>
+                      <td style={{ ...S.td, textAlign: 'right', color: 'var(--mob-taupe)', whiteSpace: 'nowrap' }}>{fmt(e.created_at)}</td>
                     </tr>
                   ))}
                   {filteredEvents.length === 0 && (
-                    <tr><td colSpan={5} style={{ ...S.td, textAlign: 'center', color: '#847464', padding: '2rem' }}>No events match filter</td></tr>
+                    <tr><td colSpan={5} style={{ ...S.td, textAlign: 'center', color: 'var(--mob-taupe)', padding: '2rem' }}>No events match filter</td></tr>
                   )}
                 </tbody>
               </table>
@@ -400,14 +400,14 @@ export default function AdminPage() {
                     const conv = a.views > 0 ? Math.round((a.downloads / a.views) * 100) : 0
                     return (
                       <tr key={a.slug} style={{ background: i % 2 === 0 ? 'transparent' : 'rgba(255,255,255,0.015)' }}>
-                        <td style={{ ...S.td, color: '#5e1b21', width: '36px' }}>{i + 1}</td>
+                        <td style={{ ...S.td, color: 'var(--mob-red)', width: '36px' }}>{i + 1}</td>
                         <td style={{ ...S.td, color: '#e8dcc4', fontWeight: 500 }}>{a.label}</td>
-                        <td style={{ ...S.td, textAlign: 'right', color: '#847464' }}>{formatCount(a.views)}</td>
+                        <td style={{ ...S.td, textAlign: 'right', color: 'var(--mob-taupe)' }}>{formatCount(a.views)}</td>
                         <td style={{ ...S.td, textAlign: 'right', color: '#7289da' }}>{a.discord_downloads ?? 0}</td>
                         <td style={{ ...S.td, textAlign: 'right', color: '#c9a84c' }}>{a.web_downloads ?? 0}</td>
                         <td style={{ ...S.td, textAlign: 'right', color: '#e55c35', fontWeight: 700 }}>{formatCount(a.downloads)}</td>
-                        <td style={{ ...S.td, textAlign: 'right', color: conv >= 50 ? '#4caf50' : conv >= 25 ? '#c9a84c' : '#847464' }}>{conv}%</td>
-                        <td style={{ ...S.td, textAlign: 'right', color: '#847464', whiteSpace: 'nowrap', fontSize: '0.75rem' }}>{fmtShort(a.last_download_at)}</td>
+                        <td style={{ ...S.td, textAlign: 'right', color: conv >= 50 ? '#4caf50' : conv >= 25 ? '#c9a84c' : 'var(--mob-taupe)' }}>{conv}%</td>
+                        <td style={{ ...S.td, textAlign: 'right', color: 'var(--mob-taupe)', whiteSpace: 'nowrap', fontSize: '0.75rem' }}>{fmtShort(a.last_download_at)}</td>
                       </tr>
                     )
                   })}
@@ -420,7 +420,7 @@ export default function AdminPage() {
         {/* ── USERS ── */}
         {tab === 'users' && (
           <div>
-            <h2 style={S.h2}>Discord Users <span style={{ fontSize: '1rem', color: '#847464' }}>({users.length})</span></h2>
+            <h2 style={S.h2}>Discord Users <span style={{ fontSize: '1rem', color: 'var(--mob-taupe)' }}>({users.length})</span></h2>
             <div style={{ overflowX: 'auto', border: '1px solid #2a1410', borderRadius: '6px' }}>
               <table style={{ ...S.table, minWidth: '750px' }}>
                 <thead>
@@ -453,7 +453,7 @@ export default function AdminPage() {
                     </tr>
                   ))}
                   {users.length === 0 && (
-                    <tr><td colSpan={6} style={{ ...S.td, textAlign: 'center', color: '#847464', padding: '2rem' }}>No users yet</td></tr>
+                    <tr><td colSpan={6} style={{ ...S.td, textAlign: 'center', color: 'var(--mob-taupe)', padding: '2rem' }}>No users yet</td></tr>
                   )}
                 </tbody>
               </table>
@@ -466,12 +466,12 @@ export default function AdminPage() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
               <h2 style={{ ...S.h2, marginBottom: 0 }}>
-                Applications <span style={{ fontSize: '1rem', color: '#847464' }}>({applications.length})</span>
+                Applications <span style={{ fontSize: '1rem', color: 'var(--mob-taupe)' }}>({applications.length})</span>
               </h2>
             </div>
 
             {applications.length === 0 && (
-              <div style={{ ...S.card, textAlign: 'center', color: '#847464', padding: '3rem' }}>No applications yet</div>
+              <div style={{ ...S.card, textAlign: 'center', color: 'var(--mob-taupe)', padding: '3rem' }}>No applications yet</div>
             )}
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
@@ -489,9 +489,9 @@ export default function AdminPage() {
                         </span>
                         <span style={{
                           fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: '3px',
-                          background: app.type === 'audio' ? 'rgba(88,101,242,0.15)' : 'rgba(94,27,33,0.3)',
+                          background: app.type === 'audio' ? 'rgba(88,101,242,0.15)' : 'rgba(var(--mob-red-rgb),0.3)',
                           color: app.type === 'audio' ? '#7289da' : '#e55c35',
-                          border: `1px solid ${app.type === 'audio' ? '#5865F2' : '#5e1b21'}`,
+                          border: `1px solid ${app.type === 'audio' ? '#5865F2' : 'var(--mob-red)'}`,
                         }}>
                           {app.type === 'audio' ? 'Audio' : 'Scenepack'}
                         </span>
@@ -501,7 +501,7 @@ export default function AdminPage() {
                           </span>
                         )}
                       </div>
-                      <span style={{ color: '#847464', fontSize: '0.75rem', whiteSpace: 'nowrap' }}>{fmt(app.created_at)}</span>
+                      <span style={{ color: 'var(--mob-taupe)', fontSize: '0.75rem', whiteSpace: 'nowrap' }}>{fmt(app.created_at)}</span>
                     </div>
 
                     {/* Google Drive warning */}
@@ -526,7 +526,7 @@ export default function AdminPage() {
                       <div style={{ fontSize: '0.7rem', color: '#5e4030', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '0.25rem' }}>
                         {app.type === 'audio' ? 'Type of audios' : 'Type of scenepacks'}
                       </div>
-                      <div style={{ color: '#d4c5a9', fontSize: '0.85rem', lineHeight: 1.55 }}>{app.question1 ?? '—'}</div>
+                      <div style={{ color: 'var(--mob-cream)', fontSize: '0.85rem', lineHeight: 1.55 }}>{app.question1 ?? '—'}</div>
                     </div>
 
                     {/* Q2 */}
@@ -580,7 +580,7 @@ export default function AdminPage() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
               <h2 style={S.h2}>Downloads by Creator</h2>
               {creatorIds.length === 0 && (
-                <div style={{ ...S.card, textAlign: 'center', color: '#847464', padding: '3rem' }}>
+                <div style={{ ...S.card, textAlign: 'center', color: 'var(--mob-taupe)', padding: '3rem' }}>
                   No creator-tagged downloads yet. Downloads will appear here once the creator_id column is populated.
                 </div>
               )}
@@ -589,7 +589,7 @@ export default function AdminPage() {
                 return (
                   <div key={cid} style={S.card}>
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem' }}>
-                      <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.1rem', color: '#d4c5a9' }}>
+                      <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.1rem', color: 'var(--mob-cream)' }}>
                         {CREATOR_NAMES[cid] ?? cid}
                       </div>
                       <div style={{ fontSize: '1.6rem', fontWeight: 700, color: '#e55c35' }}>{formatCount(data.total)}</div>
@@ -611,12 +611,12 @@ export default function AdminPage() {
                                 <td style={{ ...S.td, color: '#e8dcc4' }}>
                                   {ev.label ?? ev.slug}
                                   {ev.pack_label && (
-                                    <span style={{ color: '#847464', fontWeight: 400, fontSize: '0.75rem' }}> — {ev.pack_label}</span>
+                                    <span style={{ color: 'var(--mob-taupe)', fontWeight: 400, fontSize: '0.75rem' }}> — {ev.pack_label}</span>
                                   )}
                                 </td>
                                 <td style={S.td}>{methodBadge(ev.method)}</td>
                                 <td style={{ ...S.td, color: '#9a8b76' }}>{ev.username ?? '—'}</td>
-                                <td style={{ ...S.td, textAlign: 'right', color: '#847464', fontSize: '0.75rem', whiteSpace: 'nowrap' }}>{fmtShort(ev.created_at)}</td>
+                                <td style={{ ...S.td, textAlign: 'right', color: 'var(--mob-taupe)', fontSize: '0.75rem', whiteSpace: 'nowrap' }}>{fmtShort(ev.created_at)}</td>
                               </tr>
                             ))}
                           </tbody>

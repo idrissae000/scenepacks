@@ -34,11 +34,11 @@ export default function SportsClient({ images }: { images: string[] }) {
             className="text-center mb-14"
           >
             <div className="mob-label mb-3">The Collection</div>
-            <h1 className="font-mobsters mb-4" style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', color: '#d4c5a9' }}>
+            <h1 className="font-mobsters mb-4" style={{ fontSize: 'clamp(2.5rem, 8vw, 5rem)', color: 'var(--mob-cream)' }}>
               Sports
             </h1>
             <div className="mob-divider max-w-[60px] mx-auto mb-4" />
-            <p className="text-sm" style={{ color: '#847464' }}>
+            <p className="text-sm" style={{ color: 'var(--mob-taupe)' }}>
               {sports.length} tournament{sports.length !== 1 ? 's' : ''} &middot; {sports.reduce((a: number, s: any) => a + s.characters.reduce((b: number, c: any) => b + (c.packs ? c.packs.length : 1), 0), 0)} scenepacks
             </p>
           </motion.div>
@@ -51,7 +51,7 @@ export default function SportsClient({ images }: { images: string[] }) {
             className="relative max-w-md mx-auto mb-12"
           >
             <div className="absolute inset-y-0 left-4 flex items-center pointer-events-none">
-              <svg className="w-4 h-4" style={{ color: '#847464' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4" style={{ color: 'var(--mob-taupe)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
@@ -63,17 +63,17 @@ export default function SportsClient({ images }: { images: string[] }) {
               className="w-full pl-10 pr-4 py-3 rounded-sm text-sm focus:outline-none transition-all font-fell"
               style={{
                 background: '#18100a',
-                border: '1px solid rgba(94,27,33,0.3)',
-                color: '#d4c5a9',
+                border: '1px solid rgba(var(--mob-red-rgb),0.3)',
+                color: 'var(--mob-cream)',
               }}
               onFocus={(e) => e.currentTarget.style.borderColor = 'rgba(229,92,53,0.5)'}
-              onBlur={(e) => e.currentTarget.style.borderColor = 'rgba(94,27,33,0.3)'}
+              onBlur={(e) => e.currentTarget.style.borderColor = 'rgba(var(--mob-red-rgb),0.3)'}
             />
           </motion.div>
 
           {/* Grid */}
           {filtered.length === 0 ? (
-            <div className="text-center py-20" style={{ color: '#847464' }}>
+            <div className="text-center py-20" style={{ color: 'var(--mob-taupe)' }}>
               <p className="font-fell italic">No results for &ldquo;{query}&rdquo;</p>
             </div>
           ) : (
@@ -101,14 +101,14 @@ export default function SportsClient({ images }: { images: string[] }) {
                       </div>
 
                       <div className="p-5">
-                        <h2 className="font-mobsters leading-tight" style={{ color: '#d4c5a9', fontSize: '1.45rem' }}>
+                        <h2 className="font-mobsters leading-tight" style={{ color: 'var(--mob-cream)', fontSize: '1.45rem' }}>
                           {sport.name}
                         </h2>
                         <div className="mt-2 mb-3">
                           <span className="inline-block text-sm font-semibold" style={{
                             color: '#e8dcc4',
-                            background: 'rgba(94,27,33,0.45)',
-                            border: '1px solid #5e1b21',
+                            background: 'rgba(var(--mob-red-rgb),0.45)',
+                            border: '1px solid var(--mob-red)',
                             borderRadius: '4px',
                             padding: '3px 10px',
                             letterSpacing: '0.03em',

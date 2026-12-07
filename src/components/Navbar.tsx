@@ -80,10 +80,10 @@ export default function Navbar() {
         transition={{ duration: 0.5 }}
         className="fixed top-0 left-0 right-0 z-50"
         style={{
-          background: 'rgba(13,10,7,0.85)',
+          background: 'rgba(var(--mob-bg-rgb),0.85)',
           backdropFilter: 'blur(12px)',
           WebkitBackdropFilter: 'blur(12px)',
-          borderBottom: '1px solid #5e1b21',
+          borderBottom: '1px solid var(--mob-red)',
         }}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -91,12 +91,12 @@ export default function Navbar() {
 
             {/* Brand */}
             <Link href="/" className="relative flex flex-col shrink-0" style={{ lineHeight: 1 }}>
-              <span style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#d4c5a9', fontSize: '1.55rem', lineHeight: 1 }}>
+              <span style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1.55rem', lineHeight: 1 }}>
                 Idriss Scenes
               </span>
               <span style={{
                 fontFamily: '"Great Vibes", cursive',
-                color: '#a08868',
+                color: 'var(--mob-taupe-2)',
                 fontSize: '1.25rem',
                 marginTop: '-0.5rem',
                 paddingLeft: '0.4rem',
@@ -115,13 +115,13 @@ export default function Navbar() {
                     key={href}
                     href={href}
                     className="relative px-4 py-2 transition-colors duration-200"
-                    style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.95rem', letterSpacing: '0.04em', color: active ? '#d4c5a9' : '#847464' }}
-                    onMouseEnter={e => { if (!active) e.currentTarget.style.color = '#d4c5a9' }}
-                    onMouseLeave={e => { if (!active) e.currentTarget.style.color = '#847464' }}
+                    style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.95rem', letterSpacing: '0.04em', color: active ? 'var(--mob-cream)' : 'var(--mob-taupe)' }}
+                    onMouseEnter={e => { if (!active) e.currentTarget.style.color = 'var(--mob-cream)' }}
+                    onMouseLeave={e => { if (!active) e.currentTarget.style.color = 'var(--mob-taupe)' }}
                   >
                     {label}
                     {active && (
-                      <motion.div layoutId="nav-active" className="absolute bottom-0 left-2 right-2 h-px" style={{ background: '#5e1b21' }} />
+                      <motion.div layoutId="nav-active" className="absolute bottom-0 left-2 right-2 h-px" style={{ background: 'var(--mob-red)' }} />
                     )}
                   </Link>
                 )
@@ -132,9 +132,9 @@ export default function Navbar() {
                 <button
                   onClick={() => setDropdownOpen(v => !v)}
                   className="relative flex items-center gap-1 px-4 py-2 transition-colors duration-200"
-                  style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.95rem', letterSpacing: '0.04em', color: moreActive || dropdownOpen ? '#d4c5a9' : '#847464', background: 'none', border: 'none', cursor: 'pointer' }}
-                  onMouseEnter={e => e.currentTarget.style.color = '#d4c5a9'}
-                  onMouseLeave={e => { if (!moreActive && !dropdownOpen) e.currentTarget.style.color = '#847464' }}
+                  style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.95rem', letterSpacing: '0.04em', color: moreActive || dropdownOpen ? 'var(--mob-cream)' : 'var(--mob-taupe)', background: 'none', border: 'none', cursor: 'pointer' }}
+                  onMouseEnter={e => e.currentTarget.style.color = 'var(--mob-cream)'}
+                  onMouseLeave={e => { if (!moreActive && !dropdownOpen) e.currentTarget.style.color = 'var(--mob-taupe)' }}
                 >
                   More
                   <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor"
@@ -142,7 +142,7 @@ export default function Navbar() {
                     <path d="M1 3l4 4 4-4" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                   {moreActive && (
-                    <motion.div layoutId="nav-active" className="absolute bottom-0 left-2 right-2 h-px" style={{ background: '#5e1b21' }} />
+                    <motion.div layoutId="nav-active" className="absolute bottom-0 left-2 right-2 h-px" style={{ background: 'var(--mob-red)' }} />
                   )}
                 </button>
 
@@ -154,7 +154,7 @@ export default function Navbar() {
                       exit={{ opacity: 0, y: -6, scale: 0.97 }}
                       transition={{ duration: 0.15 }}
                       className="absolute top-full left-0 mt-1 min-w-[160px] rounded-md overflow-hidden"
-                      style={{ background: 'rgba(13,10,7,0.97)', border: '1px solid #3d1215', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}
+                      style={{ background: 'rgba(var(--mob-bg-rgb),0.97)', border: '1px solid var(--mob-border)', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}
                     >
                       {moreLinks.map(({ label, href }) => {
                         const active = pathname.startsWith(href)
@@ -163,9 +163,9 @@ export default function Navbar() {
                             key={href}
                             href={href}
                             className="block px-4 py-2.5 transition-colors duration-150"
-                            style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.9rem', letterSpacing: '0.03em', color: active ? '#d4c5a9' : '#847464', borderLeft: active ? '2px solid #5e1b21' : '2px solid transparent' }}
-                            onMouseEnter={e => { e.currentTarget.style.color = '#d4c5a9'; e.currentTarget.style.background = 'rgba(94,27,33,0.18)' }}
-                            onMouseLeave={e => { e.currentTarget.style.color = active ? '#d4c5a9' : '#847464'; e.currentTarget.style.background = 'transparent' }}
+                            style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.9rem', letterSpacing: '0.03em', color: active ? 'var(--mob-cream)' : 'var(--mob-taupe)', borderLeft: active ? '2px solid var(--mob-red)' : '2px solid transparent' }}
+                            onMouseEnter={e => { e.currentTarget.style.color = 'var(--mob-cream)'; e.currentTarget.style.background = 'rgba(var(--mob-red-rgb),0.18)' }}
+                            onMouseLeave={e => { e.currentTarget.style.color = active ? 'var(--mob-cream)' : 'var(--mob-taupe)'; e.currentTarget.style.background = 'transparent' }}
                           >
                             {label}
                           </Link>
@@ -205,7 +205,7 @@ export default function Navbar() {
                     <button
                       onClick={() => setUserMenuOpen(v => !v)}
                       className="flex items-center gap-2 rounded-full px-3 py-1.5"
-                      style={{ background: 'rgba(88,101,242,0.15)', border: '1px solid #5865F2', cursor: 'pointer', color: '#d4c5a9', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.85rem' }}
+                      style={{ background: 'rgba(88,101,242,0.15)', border: '1px solid #5865F2', cursor: 'pointer', color: 'var(--mob-cream)', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.85rem' }}
                     >
                       {session.user?.image && (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -225,13 +225,13 @@ export default function Navbar() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: -6, scale: 0.97 }}
                           transition={{ duration: 0.15 }}
-                          style={{ position: 'absolute', top: 'calc(100% + 6px)', right: 0, minWidth: '140px', background: 'rgba(13,10,7,0.97)', border: '1px solid #3d1215', borderRadius: '0.375rem', overflow: 'hidden', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}
+                          style={{ position: 'absolute', top: 'calc(100% + 6px)', right: 0, minWidth: '140px', background: 'rgba(var(--mob-bg-rgb),0.97)', border: '1px solid var(--mob-border)', borderRadius: '0.375rem', overflow: 'hidden', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}
                         >
                           <button
                             onClick={() => { signOut(); setUserMenuOpen(false) }}
-                            style={{ display: 'block', width: '100%', textAlign: 'left', padding: '0.625rem 1rem', background: 'none', border: 'none', cursor: 'pointer', color: '#847464', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.875rem', transition: 'color 0.15s' }}
-                            onMouseEnter={e => { e.currentTarget.style.color = '#d4c5a9'; e.currentTarget.style.background = 'rgba(94,27,33,0.18)' }}
-                            onMouseLeave={e => { e.currentTarget.style.color = '#847464'; e.currentTarget.style.background = 'transparent' }}
+                            style={{ display: 'block', width: '100%', textAlign: 'left', padding: '0.625rem 1rem', background: 'none', border: 'none', cursor: 'pointer', color: 'var(--mob-taupe)', fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.875rem', transition: 'color 0.15s' }}
+                            onMouseEnter={e => { e.currentTarget.style.color = 'var(--mob-cream)'; e.currentTarget.style.background = 'rgba(var(--mob-red-rgb),0.18)' }}
+                            onMouseLeave={e => { e.currentTarget.style.color = 'var(--mob-taupe)'; e.currentTarget.style.background = 'transparent' }}
                           >
                             Sign Out
                           </button>
@@ -291,21 +291,21 @@ export default function Navbar() {
                 width: '80%',
                 maxWidth: '360px',
                 zIndex: 70,
-                background: '#0d0a07',
-                borderLeft: '2px solid #5e1b21',
+                background: 'var(--mob-bg)',
+                borderLeft: '2px solid var(--mob-red)',
                 display: 'flex',
                 flexDirection: 'column',
                 overflowY: 'auto',
               }}
             >
               {/* Drawer header */}
-              <div style={{ padding: '1.25rem 1.25rem 1rem', borderBottom: '1px solid #5e1b21', flexShrink: 0 }}>
+              <div style={{ padding: '1.25rem 1.25rem 1rem', borderBottom: '1px solid var(--mob-red)', flexShrink: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between' }}>
                   <div>
-                    <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: '#d4c5a9', fontSize: '1.4rem', lineHeight: 1 }}>
+                    <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1.4rem', lineHeight: 1 }}>
                       Idriss Scenes
                     </div>
-                    <div style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#847464', fontSize: '0.8rem', fontStyle: 'italic', marginTop: '0.25rem' }}>
+                    <div style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-taupe)', fontSize: '0.8rem', fontStyle: 'italic', marginTop: '0.25rem' }}>
                       aesthetic scenepacks
                     </div>
                   </div>
@@ -341,15 +341,15 @@ export default function Navbar() {
                     padding: '0.875rem 1.25rem',
                     background: 'none',
                     border: 'none',
-                    borderLeft: moreActive ? '3px solid #5e1b21' : '3px solid transparent',
+                    borderLeft: moreActive ? '3px solid var(--mob-red)' : '3px solid transparent',
                     cursor: 'pointer',
                     fontFamily: '"IM Fell English", Georgia, serif',
                     fontSize: '18px',
-                    color: moreActive ? '#d4c5a9' : '#d4c5a9',
+                    color: moreActive ? 'var(--mob-cream)' : 'var(--mob-cream)',
                     textAlign: 'left',
                     transition: 'background 200ms, border-color 200ms',
                   }}
-                  onMouseEnter={e => { e.currentTarget.style.background = 'rgba(94,27,33,0.15)'; e.currentTarget.style.borderLeftColor = '#5e1b21' }}
+                  onMouseEnter={e => { e.currentTarget.style.background = 'rgba(var(--mob-red-rgb),0.15)'; e.currentTarget.style.borderLeftColor = 'var(--mob-red)' }}
                   onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; if (!moreActive) e.currentTarget.style.borderLeftColor = 'transparent' }}
                 >
                   <span>More</span>
@@ -357,7 +357,7 @@ export default function Navbar() {
                     width="12" height="12" viewBox="0 0 10 10" fill="none"
                     style={{ transition: 'transform 250ms ease', transform: moreExpanded ? 'rotate(180deg)' : 'rotate(0deg)', flexShrink: 0 }}
                   >
-                    <path d="M1 3l4 4 4-4" stroke="#847464" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                    <path d="M1 3l4 4 4-4" stroke="var(--mob-taupe)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                   </svg>
                 </button>
 
@@ -429,7 +429,7 @@ export default function Navbar() {
                       width: '100%',
                       padding: '0.875rem 1rem',
                       background: 'transparent',
-                      color: '#d4c5a9',
+                      color: 'var(--mob-cream)',
                       borderRadius: '8px',
                       border: '1px solid #5865F2',
                       cursor: 'pointer',
@@ -457,7 +457,7 @@ export default function Navbar() {
                           style={{ borderRadius: '50%', objectFit: 'cover', flexShrink: 0, border: '1px solid #5865F2' }}
                         />
                       )}
-                      <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.9rem', color: '#d4c5a9', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '0.9rem', color: 'var(--mob-cream)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {session.user?.name}
                       </span>
                     </div>
@@ -468,7 +468,7 @@ export default function Navbar() {
                         width: '100%',
                         padding: '0.625rem 1rem',
                         background: 'transparent',
-                        color: '#847464',
+                        color: 'var(--mob-taupe)',
                         borderRadius: '6px',
                         border: '1px solid #2a1410',
                         cursor: 'pointer',
@@ -477,8 +477,8 @@ export default function Navbar() {
                         transition: 'color 200ms, background 200ms',
                         textAlign: 'center',
                       }}
-                      onMouseEnter={e => { e.currentTarget.style.color = '#d4c5a9'; e.currentTarget.style.background = 'rgba(94,27,33,0.15)' }}
-                      onMouseLeave={e => { e.currentTarget.style.color = '#847464'; e.currentTarget.style.background = 'transparent' }}
+                      onMouseEnter={e => { e.currentTarget.style.color = 'var(--mob-cream)'; e.currentTarget.style.background = 'rgba(var(--mob-red-rgb),0.15)' }}
+                      onMouseLeave={e => { e.currentTarget.style.color = 'var(--mob-taupe)'; e.currentTarget.style.background = 'transparent' }}
                     >
                       Sign Out
                     </button>
@@ -487,7 +487,7 @@ export default function Navbar() {
 
                 {/* Footer */}
                 <div style={{ textAlign: 'center', paddingTop: '0.25rem' }}>
-                  <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '11px', color: '#847464' }}>
+                  <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontSize: '11px', color: 'var(--mob-taupe)' }}>
                     idrissscenes.com
                   </span>
                 </div>
@@ -506,7 +506,7 @@ function HamburgerIcon({ open }: { open: boolean }) {
       {/* Top line */}
       <line
         x1="3" y1="6" x2="19" y2="6"
-        stroke="#d4c5a9"
+        stroke="var(--mob-cream)"
         strokeWidth="1.75"
         strokeLinecap="round"
         style={{
@@ -518,7 +518,7 @@ function HamburgerIcon({ open }: { open: boolean }) {
       {/* Middle line */}
       <line
         x1="3" y1="11" x2="19" y2="11"
-        stroke="#d4c5a9"
+        stroke="var(--mob-cream)"
         strokeWidth="1.75"
         strokeLinecap="round"
         style={{
@@ -531,7 +531,7 @@ function HamburgerIcon({ open }: { open: boolean }) {
       {/* Bottom line */}
       <line
         x1="3" y1="16" x2="19" y2="16"
-        stroke="#d4c5a9"
+        stroke="var(--mob-cream)"
         strokeWidth="1.75"
         strokeLinecap="round"
         style={{
@@ -547,7 +547,7 @@ function HamburgerIcon({ open }: { open: boolean }) {
 function XIcon() {
   return (
     <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-      <path d="M5 5l10 10M15 5L5 15" stroke="#847464" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M5 5l10 10M15 5L5 15" stroke="var(--mob-taupe)" strokeWidth="1.5" strokeLinecap="round" />
     </svg>
   )
 }
@@ -568,14 +568,14 @@ function DrawerLink({ href, active, onClick, children, indent }: {
         padding: `0.875rem ${indent ? '2.25rem' : '1.25rem'}`,
         fontFamily: '"IM Fell English", Georgia, serif',
         fontSize: indent ? '16px' : '18px',
-        color: '#d4c5a9',
+        color: 'var(--mob-cream)',
         textDecoration: 'none',
-        borderLeft: active ? '3px solid #5e1b21' : '3px solid transparent',
-        background: active ? 'rgba(94,27,33,0.1)' : 'transparent',
+        borderLeft: active ? '3px solid var(--mob-red)' : '3px solid transparent',
+        background: active ? 'rgba(var(--mob-red-rgb),0.1)' : 'transparent',
         transition: 'background 200ms, border-color 200ms',
       }}
-      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(94,27,33,0.15)'; e.currentTarget.style.borderLeftColor = '#5e1b21' }}
-      onMouseLeave={e => { e.currentTarget.style.background = active ? 'rgba(94,27,33,0.1)' : 'transparent'; e.currentTarget.style.borderLeftColor = active ? '#5e1b21' : 'transparent' }}
+      onMouseEnter={e => { e.currentTarget.style.background = 'rgba(var(--mob-red-rgb),0.15)'; e.currentTarget.style.borderLeftColor = 'var(--mob-red)' }}
+      onMouseLeave={e => { e.currentTarget.style.background = active ? 'rgba(var(--mob-red-rgb),0.1)' : 'transparent'; e.currentTarget.style.borderLeftColor = active ? 'var(--mob-red)' : 'transparent' }}
     >
       {children}
     </Link>

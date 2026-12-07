@@ -75,13 +75,13 @@ export default function TrendingCarousel({ chars }: TrendingCarouselProps) {
           aria-label="Previous"
           style={{
             position: 'absolute', left: '-18px', top: '50%', transform: 'translateY(-50%)',
-            zIndex: 10, background: 'rgba(13,10,7,0.9)', border: '1px solid rgba(139,0,0,0.5)',
+            zIndex: 10, background: 'rgba(var(--mob-bg-rgb),0.9)', border: '1px solid rgba(139,0,0,0.5)',
             borderRadius: '50%', width: '36px', height: '36px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            cursor: 'pointer', color: '#d4c5a9', transition: 'border-color 150ms, background 150ms',
+            cursor: 'pointer', color: 'var(--mob-cream)', transition: 'border-color 150ms, background 150ms',
           }}
-          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#8b0000'; (e.currentTarget as HTMLButtonElement).style.background = '#1a0000' }}
-          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(139,0,0,0.5)'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(13,10,7,0.9)' }}
+          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#8b0000'; (e.currentTarget as HTMLButtonElement).style.background = 'var(--mob-grad-3)' }}
+          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(139,0,0,0.5)'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(var(--mob-bg-rgb),0.9)' }}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="15 18 9 12 15 6" />
@@ -94,13 +94,13 @@ export default function TrendingCarousel({ chars }: TrendingCarouselProps) {
           aria-label="Next"
           style={{
             position: 'absolute', right: '-18px', top: '50%', transform: 'translateY(-50%)',
-            zIndex: 10, background: 'rgba(13,10,7,0.9)', border: '1px solid rgba(139,0,0,0.5)',
+            zIndex: 10, background: 'rgba(var(--mob-bg-rgb),0.9)', border: '1px solid rgba(139,0,0,0.5)',
             borderRadius: '50%', width: '36px', height: '36px',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
-            cursor: 'pointer', color: '#d4c5a9', transition: 'border-color 150ms, background 150ms',
+            cursor: 'pointer', color: 'var(--mob-cream)', transition: 'border-color 150ms, background 150ms',
           }}
-          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#8b0000'; (e.currentTarget as HTMLButtonElement).style.background = '#1a0000' }}
-          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(139,0,0,0.5)'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(13,10,7,0.9)' }}
+          onMouseEnter={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = '#8b0000'; (e.currentTarget as HTMLButtonElement).style.background = 'var(--mob-grad-3)' }}
+          onMouseLeave={e => { (e.currentTarget as HTMLButtonElement).style.borderColor = 'rgba(139,0,0,0.5)'; (e.currentTarget as HTMLButtonElement).style.background = 'rgba(var(--mob-bg-rgb),0.9)' }}
         >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
             <polyline points="9 18 15 12 9 6" />
@@ -114,8 +114,8 @@ export default function TrendingCarousel({ chars }: TrendingCarouselProps) {
           onMouseLeave={() => { pausedRef.current = false }}
         >
           {/* Left/right fade masks */}
-          <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '56px', background: 'linear-gradient(to right, #0d0a07, transparent)', zIndex: 2, pointerEvents: 'none' }} />
-          <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '56px', background: 'linear-gradient(to left, #0d0a07, transparent)', zIndex: 2, pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '56px', background: 'linear-gradient(to right, var(--mob-bg), transparent)', zIndex: 2, pointerEvents: 'none' }} />
+          <div style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: '56px', background: 'linear-gradient(to left, var(--mob-bg), transparent)', zIndex: 2, pointerEvents: 'none' }} />
 
           {/* Scrolling track */}
           <div

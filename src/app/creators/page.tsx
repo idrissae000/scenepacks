@@ -27,7 +27,7 @@ function CreatorRow({ creator }: { creator: CreatorWithStats }) {
         className="rounded-lg overflow-hidden transition-all duration-200"
         style={{
           background: '#0f0b08',
-          border: '1px solid #5e1b21',
+          border: '1px solid var(--mob-red)',
           padding: '1.5rem',
           display: 'flex',
           alignItems: 'center',
@@ -40,7 +40,7 @@ function CreatorRow({ creator }: { creator: CreatorWithStats }) {
         }}
         onMouseLeave={e => {
           const el = e.currentTarget as HTMLElement
-          el.style.borderColor = '#5e1b21'
+          el.style.borderColor = 'var(--mob-red)'
           el.style.filter = 'brightness(1)'
         }}
       >
@@ -53,15 +53,15 @@ function CreatorRow({ creator }: { creator: CreatorWithStats }) {
               alt={creator.name}
               width={64}
               height={64}
-              style={{ borderRadius: '50%', border: '2px solid #5e1b21', objectFit: 'cover' }}
+              style={{ borderRadius: '50%', border: '2px solid var(--mob-red)', objectFit: 'cover' }}
             />
           ) : (
             <div style={{
               width: 64, height: 64, borderRadius: '50%',
-              background: 'linear-gradient(135deg, #2a1410, #5e1b21)',
-              border: '2px solid #5e1b21',
+              background: 'linear-gradient(135deg, #2a1410, var(--mob-red))',
+              border: '2px solid var(--mob-red)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              color: '#d4c5a9', fontWeight: 700, fontSize: '1.3rem',
+              color: 'var(--mob-cream)', fontWeight: 700, fontSize: '1.3rem',
               fontFamily: '"Mobsters","Palatino Linotype",serif',
             }}>
               {creator.name[0]}
@@ -73,14 +73,14 @@ function CreatorRow({ creator }: { creator: CreatorWithStats }) {
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{
             fontFamily: '"Mobsters","Palatino Linotype",serif',
-            color: '#d4c5a9', fontSize: '1.2rem',
+            color: 'var(--mob-cream)', fontSize: '1.2rem',
           }}>
             {creator.name}
           </div>
-          <div style={{ color: '#847464', fontSize: '0.8rem', marginTop: '0.15rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
+          <div style={{ color: 'var(--mob-taupe)', fontSize: '0.8rem', marginTop: '0.15rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
             {creator.role}
           </div>
-          <div style={{ color: '#847464', fontSize: '0.8rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
+          <div style={{ color: 'var(--mob-taupe)', fontSize: '0.8rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
             {creator.totalPacks} Scenepack{creator.totalPacks !== 1 ? 's' : ''}
           </div>
           <a
@@ -88,7 +88,7 @@ function CreatorRow({ creator }: { creator: CreatorWithStats }) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={e => e.stopPropagation()}
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '0.4rem', color: '#d4c5a9', fontSize: '0.75rem', fontFamily: 'Inter, system-ui, sans-serif', opacity: 0.7 }}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '0.4rem', color: 'var(--mob-cream)', fontSize: '0.75rem', fontFamily: 'Inter, system-ui, sans-serif', opacity: 0.7 }}
             onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
             onMouseLeave={e => (e.currentTarget.style.opacity = '0.7')}
           >
@@ -130,12 +130,12 @@ function CreatorRow({ creator }: { creator: CreatorWithStats }) {
 
 export default function CreatorsPage() {
   return (
-    <main className="min-h-screen" style={{ background: '#0d0a07' }}>
+    <main className="min-h-screen" style={{ background: 'var(--mob-bg)' }}>
       <div className="mx-auto max-w-3xl px-4 py-20">
         <div className="text-center mb-10">
           <h1 style={{
             fontFamily: '"IM Fell English", Georgia, serif',
-            color: '#d4c5a9',
+            color: 'var(--mob-cream)',
             fontSize: '2.5rem',
             lineHeight: 1.1,
           }}>
@@ -143,7 +143,7 @@ export default function CreatorsPage() {
           </h1>
           <div className="divider-stain max-w-[60px] mx-auto mt-3" />
           <p style={{
-            color: '#847464',
+            color: 'var(--mob-taupe)',
             fontFamily: 'Inter, system-ui, sans-serif',
             fontSize: '0.9rem',
             marginTop: '1rem',
