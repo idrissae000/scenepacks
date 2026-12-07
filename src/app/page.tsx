@@ -25,7 +25,7 @@ export default async function HomePage() {
     <>
       <div className="fixed inset-0 pointer-events-none" style={{
         zIndex: -1,
-        background: 'linear-gradient(to bottom, var(--mob-grad-1) 0%, var(--mob-grad-2) 35%, var(--mob-grad-3) 70%, var(--mob-bg) 100%)',
+        background: 'linear-gradient(to bottom, var(--mob-grad-1) 0%, var(--mob-grad-2) 35%, var(--mob-grad-3) 70%, var(--mob-grad-4) 100%)',
       }} />
 
       <HeroSection />

@@ -38,6 +38,7 @@
   --mob-grad-1:   #6b0000;
   --mob-grad-2:   #3d0000;
   --mob-grad-3:   #1a0000;
+  --mob-grad-4:   #0d0a07;
   --mob-accent:   #e55c35;
   --font-mobsters: 'Mobsters', 'Palatino Linotype', serif;
   --font-body:     'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -53,13 +54,17 @@ html[data-site-theme="vice"] {
   --mob-bg-rgb:   18,5,42;
   --mob-red:      #b0439a;
   --mob-red-rgb:  176,67,154;
-  --mob-taupe:    #b79fd6;
-  --mob-taupe-2:  #d9a0c8;
+  --mob-taupe:    #e6d4f5;
+  --mob-taupe-2:  #ffe0f0;
   --mob-cream:    #f3e8ff;
   --mob-border:   #4a1d7a;
-  --mob-grad-1:   #5b2a9e;
-  --mob-grad-2:   #3a1470;
-  --mob-grad-3:   #1c0842;
+  --mob-grad-1:   #4263d0;
+  --mob-grad-2:   #a94fc4;
+  --mob-grad-3:   #ee6aa7;
+  --mob-grad-4:   #f5a05a;
+}
+html[data-site-theme="vice"] body {
+  background: linear-gradient(to bottom, #4263d0 0%, #a94fc4 35%, #ee6aa7 70%, #f5a05a 100%) fixed;
 }
 
 * { box-sizing: border-box; }
