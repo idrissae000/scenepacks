@@ -4,6 +4,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { useSession } from 'next-auth/react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@supabase/supabase-js'
+import TrafficAnalytics from '@/components/admin/TrafficAnalytics'
 
 const ADMIN_DISCORD_ID = '349045631656001537'
 
@@ -35,7 +36,7 @@ function formatCount(n: number) {
   return n.toString()
 }
 
-type Tab = 'overview' | 'events' | 'users' | 'characters' | 'applications' | 'creators'
+type Tab = 'overview' | 'traffic' | 'events' | 'users' | 'characters' | 'applications' | 'creators'
 
 export default function AdminPage() {
   const { data: session, status } = useSession()
@@ -194,12 +195,15 @@ export default function AdminPage() {
 
         {/* Tabs */}
         <div style={{ display: 'flex', gap: '4px', marginBottom: '2rem', background: '#120a06', border: '1px solid #2a1410', borderRadius: '6px', padding: '4px', width: 'fit-content' }}>
-          {(['overview', 'events', 'characters', 'users', 'applications', 'creators'] as Tab[]).map(t => (
+          {(['overview', 'traffic', 'events', 'characters', 'users', 'applications', 'creators'] as Tab[]).map(t => (
             <button key={t} style={tabStyle(t)} onClick={() => setTab(t)}>
               {t.charAt(0).toUpperCase() + t.slice(1)}
             </button>
           ))}
         </div>
+
+        {/* ── TRAFFIC (history charts) ── */}
+        {tab === 'traffic' && <TrafficAnalytics />}
 
         {/* ── OVERVIEW ── */}
         {tab === 'overview' && (

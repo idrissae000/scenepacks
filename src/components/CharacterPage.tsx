@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useSession, signIn } from 'next-auth/react'
 import PageAtmosphere from './PageAtmosphere'
 import { formatCount } from '@/lib/analytics'
+import { referrerForThisView } from '@/lib/viewReferrer'
 
 const CREATOR_TIKTOKS: Record<string, string> = {
   '349045631656001537': '@idriss.ae on TikTok',
@@ -59,7 +60,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
     fetch('/api/analytics/view', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug: analyticsSlug, type: 'character', label: character.name }),
+      body: JSON.stringify({ slug: analyticsSlug, type: 'character', label: character.name, referrer: referrerForThisView() }),
     }).then(r => r.json()).then(d => { if (d.views != null) setViews(d.views) }).catch(() => {})
   }, [analyticsSlug, character.name])
 

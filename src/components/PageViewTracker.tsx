@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
+import { referrerForThisView } from '@/lib/viewReferrer'
 
 interface Props {
   slug: string
@@ -13,7 +14,7 @@ export default function PageViewTracker({ slug, type, label }: Props) {
     fetch('/api/analytics/view', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug, type, label }),
+      body: JSON.stringify({ slug, type, label, referrer: referrerForThisView() }),
     }).catch(() => {})
   }, [slug, type, label])
 
