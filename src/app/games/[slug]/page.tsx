@@ -42,10 +42,11 @@ export function generateMetadata({ params }: Props) {
       title: meta.title,
       description: meta.description,
       keywords: meta.keywords,
+      alternates: { canonical: `/games/${game.slug}` },
       openGraph: {
         title: meta.title,
         description: meta.description,
-        url: `${BASE_URL}/games/${game.slug}`,
+        url: `/games/${game.slug}`,
         siteName: 'Idriss Scenes',
         ...(ogImage ? { images: [{ url: ogImage, width: 1200, height: 630, alt: meta.title }] } : {}),
         type: 'website',
@@ -61,6 +62,14 @@ export function generateMetadata({ params }: Props) {
   return {
     title: `${game.name} Scenepacks — Idriss Scenes`,
     description: `Free ${game.name} scenepacks. 1080p 24fps aesthetic cinematic clips.`,
+    alternates: { canonical: `/games/${game.slug}` },
+    openGraph: {
+      title: `${game.name} Scenepacks — Idriss Scenes`,
+      description: `Free ${game.name} scenepacks. 1080p 24fps aesthetic cinematic clips.`,
+      url: `/games/${game.slug}`,
+      siteName: 'Idriss Scenes',
+      type: 'website',
+    },
   }
 }
 

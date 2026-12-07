@@ -6,6 +6,7 @@ import ScrollToTop from '@/components/ScrollToTop'
 import SessionProviderWrapper from '@/components/SessionProviderWrapper'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://idrissscenes.com'),
   title: 'Idriss.ae Scenepacks — Free Aesthetic Scenepacks',
   description: 'Free high quality scenepacks for aesthetic edits. Sopranos, Breaking Bad, Game of Thrones, Batman and more. 1080p 24fps cinematic clips. Credit: @idriss.ae',
   keywords: 'scenepacks, free scenepacks, aesthetic edits, sopranos scenepack, breaking bad scenepack, game of thrones scenepack, batman scenepack, cinematic clips, 1080p scenepacks, better call saul scenepack, prison break scenepack',

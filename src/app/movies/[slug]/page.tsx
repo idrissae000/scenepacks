@@ -22,6 +22,14 @@ export function generateMetadata({ params }: Props) {
   return {
     title: `${movie.name} Scenepacks — Idriss.ae`,
     description: movieDescriptions[movie.slug] || `Free ${movie.name} scenepacks. 1080p 24fps aesthetic cinematic clips.`,
+    alternates: { canonical: `/movies/${movie.slug}` },
+    openGraph: {
+      title: `${movie.name} Scenepacks — Idriss.ae`,
+      description: movieDescriptions[movie.slug] || `Free ${movie.name} scenepacks. 1080p 24fps aesthetic cinematic clips.`,
+      url: `/movies/${movie.slug}`,
+      siteName: 'Idriss Scenes',
+      type: 'website',
+    },
   }
 }
 
