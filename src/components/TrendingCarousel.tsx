@@ -55,16 +55,15 @@ export default function TrendingCarousel({ chars }: TrendingCarouselProps) {
     <div style={{ marginBottom: '2.5rem' }}>
       {/* Heading */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.9rem', paddingLeft: '0.25rem' }}>
-        <span style={{ fontSize: '1rem', lineHeight: 1 }}>🔥</span>
         <span style={{
           fontFamily: 'Inter, system-ui, sans-serif',
           fontWeight: 700,
           fontSize: '0.8rem',
           letterSpacing: '0.1em',
           textTransform: 'uppercase',
-          color: '#8b0000',
+          color: 'var(--mob-heading)',
         }}>Trending</span>
-        <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, #8b0000, transparent)', opacity: 0.4 }} />
+        <div style={{ flex: 1, height: '1px', background: 'linear-gradient(to right, var(--mob-heading), transparent)', opacity: 0.45 }} />
       </div>
 
       {/* Carousel viewport */}

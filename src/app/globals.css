@@ -39,6 +39,7 @@
   --mob-grad-2:   #3d0000;
   --mob-grad-3:   #1a0000;
   --mob-grad-4:   #0d0a07;
+  --mob-heading:  #8b0000;
   --mob-accent:   #e55c35;
   --font-mobsters: 'Mobsters', 'Palatino Linotype', serif;
   --font-body:     'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -62,6 +63,7 @@ html[data-site-theme="vice"] {
   --mob-grad-2:   #a94fc4;
   --mob-grad-3:   #ee6aa7;
   --mob-grad-4:   #f5a05a;
+  --mob-heading:  #ffffff;
 }
 html[data-site-theme="vice"] body {
   background: linear-gradient(to bottom, #4263d0 0%, #a94fc4 35%, #ee6aa7 70%, #f5a05a 100%) fixed;
