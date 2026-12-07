@@ -14,35 +14,6 @@ export default function HeroSection() {
           The #1 Place for Aesthetic Scenepacks.
         </motion.p>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.75, delay: 0.25 }}
-          className="flex flex-col sm:flex-row items-stretch justify-center gap-4 w-full"
-        >
-          <a href="https://payhip.com/Idrissae" target="_blank" rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 px-7 py-5 rounded-lg transition-all duration-200 hover:scale-[1.02] hover:brightness-110 flex-1"
-            style={{ background: 'rgba(18,12,10,0.88)', border: '2px solid #f5a3c7', color: '#f5a3c7' }}>
-            <BagIcon />
-            <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600, fontSize: '1rem', color: '#f5a3c7' }}>
-              Editing Presets (Payhip)
-            </span>
-          </a>
-          <a href="https://discord.com/invite/98C5YUeEz7" target="_blank" rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 px-7 py-5 rounded-lg transition-all duration-200 hover:scale-[1.03] hover:brightness-110 flex-1"
-            style={{ background: 'rgba(18,12,10,0.88)', border: '2px solid #5865F2', color: '#5865F2', boxShadow: '0 0 22px rgba(88,101,242,0.3)' }}>
-            <DiscordIcon size={22} />
-            <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600, fontSize: '1rem', color: '#ffffff' }}>
-              Scenepack Discord Server
-            </span>
-          </a>
-          <a href="https://www.tiktok.com/@idriss.ae" target="_blank" rel="noopener noreferrer"
-            className="flex items-center justify-center gap-3 px-7 py-5 rounded-lg transition-all duration-200 hover:scale-[1.03] hover:brightness-110 flex-1"
-            style={{ background: 'rgba(18,12,10,0.88)', border: '2px solid rgba(255,255,255,0.35)', color: '#ffffff' }}>
-            <TikTokIcon />
-            <span style={{ fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 600, fontSize: '1rem', color: '#ffffff' }}>
-              Follow on TikTok
-            </span>
-          </a>
-        </motion.div>
       </div>
     </section>
   )
