@@ -25,7 +25,7 @@ const STOP_WORDS = new Set(['the', 'a', 'an', 'of', 'and', 'or', 'in', 'v', 'to'
 // Slugs that must only match their own specific keywords to prevent cross-contamination
 const SLUG_EXACT_KEYWORDS: Record<string, string[]> = {
   'gta-v':  ['gtav', 'gta-v', 'gta_v', 'gta5', 'gta-5', 'gta_5', 'santos', 'michael', 'trevor', 'franklin'],
-  'gta-vi': ['gtavi', 'gta-vi', 'gta_vi', 'gta6', 'gta-6', 'gta_6', 'leonida', 'jason', 'duval', 'lucia', 'caminos'],
+  'gta-vi': ['gtavi', 'gta-vi', 'gta_vi', 'gta6', 'gta-6', 'gta_6', 'leonida', 'jason', 'duval', 'lucia', 'caminos', 'raul', 'bautista'],
 }
 
 // Generic words that must never be used as background-match keywords

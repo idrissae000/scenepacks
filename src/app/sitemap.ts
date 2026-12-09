@@ -34,18 +34,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...m.characters.map((c: any) => ({ url: `${BASE}/movies/${m.slug}/${c.slug}`, lastModified: new Date() })),
   ])
 
-  const GTA_VI_DATE = new Date('2026-12-05')
   const gameRoutes = games.flatMap((g: any) => {
     const isGtaVi = g.slug === 'gta-vi'
+    const newest = isGtaVi
+      ? new Date(g.characters.map((c: any) => c.dateAdded).sort().slice(-1)[0])
+      : new Date()
     return [
       {
         url: `${BASE}/games/${g.slug}`,
-        lastModified: isGtaVi ? GTA_VI_DATE : new Date(),
+        lastModified: newest,
         ...(isGtaVi ? { priority: 1.0, changeFrequency: 'weekly' as const } : {}),
       },
       ...g.characters.map((c: any) => ({
         url: `${BASE}/games/${g.slug}/${c.slug}`,
-        lastModified: isGtaVi ? GTA_VI_DATE : new Date(),
+        lastModified: isGtaVi ? new Date(c.dateAdded) : new Date(),
         ...(isGtaVi ? { priority: 1.0, changeFrequency: 'weekly' as const } : {}),
       })),
     ]

@@ -25,9 +25,9 @@ const GAME_META: Record<string, {
     keywords: 'rdr2 scenepack, red dead redemption 2 scenepack, arthur morgan scenepack, dutch van der linde scenepack',
   },
   'gta-vi': {
-    title: 'GTA 6 Scenepacks (GTA VI) — Jason Duval & Lucia Caminos | Idriss Scenes',
-    description: 'Free GTA 6 scenepacks for video editors. Jason Duval and Lucia Caminos aesthetic and best clips from Grand Theft Auto VI. 1080p 24fps. Free GTA VI scenepack download.',
-    keywords: 'gta 6 scenepack, gta6 scenepack, gta vi scenepack, gta 6 scenepacks, gta6 scenepacks, grand theft auto 6 scenepack, grand theft auto vi scenepack, gta 6 clips, gta 6 edit clips, gta 6 4k clips, gta 6 gameplay clips, gta 6 cutscene clips, gta 6 aesthetic edits, gta 6 video editing clips, jason duval scenepack, lucia caminos scenepack, lucia gta 6 scenepack, jason gta 6 scenepack, gta 6 scenepack download, free gta 6 scenepack, gta 6 edit pack, vice city scenepack, gta 6 leonida clips',
+    title: 'GTA 6 Scenepacks (GTA VI) — Jason Duval, Lucia Caminos & Raul Bautista | Idriss Scenes',
+    description: 'Free GTA 6 scenepacks for video editors. Jason Duval, Lucia Caminos and Raul Bautista aesthetic and best clips from Grand Theft Auto VI. 1080p 24fps. Free GTA VI scenepack download.',
+    keywords: 'gta 6 scenepack, gta6 scenepack, gta vi scenepack, gta 6 scenepacks, gta6 scenepacks, grand theft auto 6 scenepack, grand theft auto vi scenepack, gta 6 clips, gta 6 edit clips, gta 6 4k clips, gta 6 gameplay clips, gta 6 cutscene clips, gta 6 aesthetic edits, gta 6 video editing clips, jason duval scenepack, lucia caminos scenepack, raul bautista scenepack, lucia gta 6 scenepack, jason gta 6 scenepack, gta 6 scenepack download, free gta 6 scenepack, gta 6 edit pack, vice city scenepack, gta 6 leonida clips',
     ogImage: '/characters/jason_pic.png',
   },
 }
@@ -82,10 +82,11 @@ export default function GamePage({ params }: Props) {
   const jsonLd = isGtaVi ? {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
-    name: 'GTA 6 Scenepacks — Jason Duval & Lucia Caminos',
-    description: 'Free GTA 6 scenepacks for video editors. Aesthetic and best clips from Grand Theft Auto VI featuring Jason Duval and Lucia Caminos. 1080p 24fps.',
+    name: 'GTA 6 Scenepacks — Jason Duval, Lucia Caminos & Raul Bautista',
+    description: 'Free GTA 6 scenepacks for video editors. Aesthetic and best clips from Grand Theft Auto VI featuring Jason Duval, Lucia Caminos and Raul Bautista. 1080p 24fps.',
     thumbnailUrl: `${BASE_URL}/characters/jason_pic.png`,
     uploadDate: '2026-12-05',
+    dateModified: '2026-12-09',
     creator: { '@type': 'Person', name: 'Idriss' },
     url: `${BASE_URL}/games/gta-vi`,
   } : null
@@ -110,7 +111,7 @@ export default function GamePage({ params }: Props) {
               <h2>About GTA 6 Scenepacks (GTA VI)</h2>
               <p>
                 Free GTA 6 scenepacks (GTA VI, GTA6, Grand Theft Auto VI) for video editors.
-                Aesthetic edit clips and best-of clips from Jason Duval and Lucia Caminos in 1080p 24fps.
+                Aesthetic edit clips and best-of clips from Jason Duval, Lucia Caminos and Raul Bautista in 1080p 24fps.
                 Free download — no watermarks, no paywalls.
               </p>
             </div>

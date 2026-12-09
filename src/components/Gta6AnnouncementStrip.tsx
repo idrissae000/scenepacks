@@ -33,7 +33,7 @@ export default function Gta6AnnouncementStrip() {
           fontFamily: '"Bebas Neue", system-ui, sans-serif',
         }}
       >
-        GTA 6 scenepacks are here — Jason Duval &amp; Lucia Caminos →
+        GTA 6 scenepacks are here: Jason Duval, Lucia Caminos &amp; Raul Bautista →
       </Link>
       <button
         onClick={() => setDismissed(true)}

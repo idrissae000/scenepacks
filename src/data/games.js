@@ -287,6 +287,19 @@ export const games = [
           { label: 'Aesthetic / Best Clips', image: '/character-pages/lucia_scp.png', packLink: 'https://drive.google.com/drive/folders/1Hrvvm3P0fNYB_gCKx3AeS9swPxCqos8g?usp=sharing', creatorId: IDRISS },
         ],
       },
+      {
+        id: 'raul-bautista',
+        name: 'Raul Bautista',
+        slug: 'raul-bautista',
+        image: '/characters/raul_pic.png',
+        pageImage: '/character-pages/Raul_scp.png',
+        description: 'Charming, calculating and always chasing the next score. One of the most talked-about faces in the GTA 6 trailers.',
+        packLink: DISCORD,
+        dateAdded: '2026-12-09',
+        packs: [
+          { label: 'Aesthetic / Best Clips', image: '/character-pages/Raul_scp.png', packLink: 'https://drive.google.com/drive/folders/1yl_XzEcIFqt-EqBXoeLAtH1T2Rm0oyUo?usp=sharing', creatorId: IDRISS },
+        ],
+      },
     ],
   },
   {

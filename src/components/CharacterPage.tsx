@@ -353,7 +353,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={pack.image}
-                          alt={pack.label}
+                          alt={parent.slug === 'gta-vi' ? `${character.name} GTA 6 scenepack` : pack.label}
                           className="w-full h-full object-cover object-top"
                           onError={(e) => {
                             const el = e.target as HTMLImageElement
@@ -439,7 +439,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={pageImage}
-                    alt={character.name}
+                    alt={parent.slug === 'gta-vi' ? `${character.name} GTA 6 scenepack` : character.name}
                     className="w-full h-full object-cover object-top"
                     onError={(e) => {
                       const el = e.target as HTMLImageElement
