@@ -3,10 +3,12 @@
 import { useEffect, useCallback, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import Link from 'next/link'
-import { useSession, signIn } from 'next-auth/react'
+import { useSession } from 'next-auth/react'
 import PageAtmosphere from './PageAtmosphere'
 import { formatCount } from '@/lib/analytics'
 import { referrerForThisView } from '@/lib/viewReferrer'
+import { DISCORD_INVITE, startDiscordLogin } from '@/lib/discordLogin'
+import { isInAppBrowser } from '@/lib/inAppBrowser'
 
 const CREATOR_TIKTOKS: Record<string, string> = {
   '349045631656001537': '@idriss.ae on TikTok',
@@ -46,6 +48,9 @@ export default function CharacterPage({ character, parent, type }: Props) {
   const [downloads, setDownloads] = useState<number | null>(null)
   const [showModal, setShowModal] = useState(false)
   const [joining, setJoining] = useState(false)
+  const [joinIssue, setJoinIssue] = useState<{ kind: 'banned' | 'failed' | 'reauth'; reason?: string; url?: string; packLabel?: string } | null>(null)
+  const [inAppNotice, setInAppNotice] = useState<{ url?: string; packLabel?: string } | null>(null)
+  const [linkCopied, setLinkCopied] = useState(false)
   const [redirectModal, setRedirectModal] = useState<{ url: string; kind: 'drive' | 'mega' } | null>(null)
   const [creditModal, setCreditModal] = useState<{ url?: string; packLabel?: string } | null>(null)
 
@@ -81,32 +86,40 @@ export default function CharacterPage({ character, parent, type }: Props) {
   const proceedWithDownload = useCallback(async (url?: string, packLabel?: string) => {
     const target = url || downloadUrl
     setJoining(true)
+    let status = 'failed'
+    let reason: string | undefined
     try {
-      await fetch('/api/discord/join-server', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          userId: (session?.user as any)?.discordId,
-          accessToken: (session?.user as any)?.accessToken,
-        }),
-      })
+      const res = await fetch('/api/discord/join-server', { method: 'POST' })
+      const data = await res.json().catch(() => ({}))
+      status = data?.status ?? 'failed'
+      reason = data?.reason
     } catch (_) {
-      // ignore — still open the link
-    } finally {
-      setJoining(false)
-      trackDownload('web', packLabel)
-      const isDrive = target.includes('drive.google.com')
-      const isMega = target.includes('mega.nz') || target.includes('mega.co.nz')
-      if (isDrive || isMega) {
-        setRedirectModal({ url: target, kind: isDrive ? 'drive' : 'mega' })
-      } else {
-        window.open(target, '_blank')
-      }
+      status = 'failed'
     }
-  }, [session, downloadUrl, trackDownload])
+    setJoining(false)
+
+    // Only members of the Discord (already in it, or just added) get the link.
+    if (status !== 'ok') {
+      setJoinIssue({ kind: status === 'banned' ? 'banned' : status === 'reauth' ? 'reauth' : 'failed', reason, url, packLabel })
+      return
+    }
+
+    trackDownload('web', packLabel)
+    const isDrive = target.includes('drive.google.com')
+    const isMega = target.includes('mega.nz') || target.includes('mega.co.nz')
+    if (isDrive || isMega) {
+      setRedirectModal({ url: target, kind: isDrive ? 'drive' : 'mega' })
+    } else {
+      window.open(target, '_blank')
+    }
+  }, [downloadUrl, trackDownload])
 
   const handleWebDownload = useCallback(async (url?: string, packLabel?: string) => {
     if (!session) {
+      if (isInAppBrowser()) {
+        setInAppNotice({ url, packLabel })
+        return
+      }
       setShowModal(true)
       return
     }
@@ -170,7 +183,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
                 Login with Discord to access the web download for this pack.
               </p>
               <button
-                onClick={() => { signIn('discord'); setShowModal(false) }}
+                onClick={() => { startDiscordLogin(); setShowModal(false) }}
                 style={{ width: '100%', background: '#5865F2', color: '#ffffff', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 700, padding: '0.875rem', borderRadius: '0.375rem', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', fontSize: '1rem' }}
               >
                 <DiscordIcon /> Login with Discord
@@ -178,6 +191,116 @@ export default function CharacterPage({ character, parent, type }: Props) {
               <p style={{ marginTop: '0.75rem', color: 'var(--mob-taupe)', fontSize: '12px', textAlign: 'center' }}>
                 Free forever. No spam. Just scenepacks.
               </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* In-app browser notice — login cookies are dropped inside TikTok/Instagram/Facebook/Snapchat */}
+      <AnimatePresence>
+        {inAppNotice && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            onClick={() => setInAppNotice(null)}
+            style={{ position: 'fixed', inset: 0, zIndex: 120, background: 'rgba(0,0,0,0.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.18 }}
+              onClick={e => e.stopPropagation()}
+              style={{ background: '#0f0b08', border: '1px solid var(--mob-red)', borderRadius: '0.5rem', padding: '2rem', maxWidth: '420px', width: '100%' }}
+            >
+              <h2 style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1.6rem', lineHeight: 1.15, marginBottom: '0.75rem' }}>
+                Open this page in Safari or Chrome to log in
+              </h2>
+              <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+                In-app browsers like TikTok, Instagram, Facebook and Snapchat block Discord login. Copy the link and paste it into Safari or Chrome.
+              </p>
+              <button
+                onClick={async () => {
+                  try { await navigator.clipboard.writeText(window.location.href); setLinkCopied(true) } catch (_) {}
+                }}
+                style={{ width: '100%', background: 'var(--mob-red)', color: 'var(--mob-cream)', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 700, padding: '0.875rem', borderRadius: '0.375rem', border: 'none', cursor: 'pointer', fontSize: '1rem', marginBottom: '0.6rem' }}
+              >
+                {linkCopied ? 'Link copied' : 'Copy Link'}
+              </button>
+              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                <button
+                  onClick={() => { setInAppNotice(null); setShowModal(true) }}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--mob-taupe)', fontSize: '0.85rem', fontFamily: 'Inter, system-ui, sans-serif', textDecoration: 'underline' }}
+                >
+                  Try logging in here anyway
+                </button>
+                <button
+                  onClick={() => setInAppNotice(null)}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--mob-taupe)', fontSize: '0.85rem', fontFamily: 'Inter, system-ui, sans-serif', textDecoration: 'underline' }}
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Discord membership problem — the pack link is only shown to Discord members */}
+      <AnimatePresence>
+        {joinIssue && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            onClick={() => setJoinIssue(null)}
+            style={{ position: 'fixed', inset: 0, zIndex: 120, background: 'rgba(0,0,0,0.88)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.18 }}
+              onClick={e => e.stopPropagation()}
+              style={{ background: '#0f0b08', border: '1px solid var(--mob-red)', borderRadius: '0.5rem', padding: '2rem', maxWidth: '420px', width: '100%' }}
+            >
+              <h2 style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1.6rem', lineHeight: 1.15, marginBottom: '0.75rem' }}>
+                {joinIssue.kind === 'reauth' ? 'Please log in again' : 'Discord membership needed'}
+              </h2>
+              <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', lineHeight: 1.6, marginBottom: '1.25rem' }}>
+                {joinIssue.kind === 'banned'
+                  ? 'You must be a member of the Idriss Scenes Discord to download packs.'
+                  : joinIssue.kind === 'reauth'
+                    ? 'Your Discord login has expired. Log in again to continue.'
+                    : joinIssue.reason === 'server_limit'
+                      ? "We couldn't add you to the Idriss Scenes Discord because your account is in the maximum number of servers. Leave one, or join with the button below, then press Try again."
+                      : "We couldn't add you to the Idriss Scenes Discord automatically. Join with the button below, then press Try again."}
+              </p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                {joinIssue.kind === 'reauth' && (
+                  <button
+                    onClick={() => { setJoinIssue(null); startDiscordLogin() }}
+                    style={{ width: '100%', background: '#5865F2', color: '#ffffff', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 700, padding: '0.875rem', borderRadius: '0.375rem', border: 'none', cursor: 'pointer', fontSize: '1rem' }}
+                  >
+                    Log in with Discord
+                  </button>
+                )}
+                {joinIssue.kind === 'failed' && (
+                  <>
+                    <a
+                      href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer"
+                      style={{ display: 'block', textAlign: 'center', textDecoration: 'none', background: '#5865F2', color: '#ffffff', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 700, padding: '0.875rem', borderRadius: '0.375rem', fontSize: '1rem' }}
+                    >
+                      Join Discord
+                    </a>
+                    <button
+                      onClick={() => { const { url, packLabel } = joinIssue; setJoinIssue(null); proceedWithDownload(url, packLabel) }}
+                      style={{ width: '100%', background: 'var(--mob-red)', color: 'var(--mob-cream)', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 700, padding: '0.875rem', borderRadius: '0.375rem', border: 'none', cursor: 'pointer', fontSize: '1rem' }}
+                    >
+                      Try again
+                    </button>
+                  </>
+                )}
+                <button
+                  onClick={() => setJoinIssue(null)}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'var(--mob-taupe)', fontSize: '0.85rem', fontFamily: 'Inter, system-ui, sans-serif', textDecoration: 'underline', padding: '0.25rem' }}
+                >
+                  Close
+                </button>
+              </div>
             </motion.div>
           </motion.div>
         )}
