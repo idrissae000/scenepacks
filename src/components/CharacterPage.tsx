@@ -10,6 +10,11 @@ import { referrerForThisView } from '@/lib/viewReferrer'
 import { DISCORD_INVITE, startDiscordLogin } from '@/lib/discordLogin'
 import { isInAppBrowser } from '@/lib/inAppBrowser'
 
+const CREDIT_WAIT_SECONDS = 5
+// The "only download from Google Drive / Mega from this site" warning is kept
+// here for later; flip to true to show it again in the redirect modal.
+const SHOW_ONLY_DOWNLOAD_WARNING = false
+
 const CREATOR_TIKTOKS: Record<string, string> = {
   '349045631656001537': '@idriss.ae on TikTok',
   '1097775170443292702': '@inko.visuals on TikTok',
@@ -53,6 +58,14 @@ export default function CharacterPage({ character, parent, type }: Props) {
   const [linkCopied, setLinkCopied] = useState(false)
   const [redirectModal, setRedirectModal] = useState<{ url: string; kind: 'drive' | 'mega' } | null>(null)
   const [creditModal, setCreditModal] = useState<{ url?: string; packLabel?: string } | null>(null)
+  const [creditSeconds, setCreditSeconds] = useState(CREDIT_WAIT_SECONDS)
+
+  useEffect(() => {
+    if (!creditModal) return
+    setCreditSeconds(CREDIT_WAIT_SECONDS)
+    const id = setInterval(() => setCreditSeconds(sec => Math.max(0, sec - 1)), 1000)
+    return () => clearInterval(id)
+  }, [creditModal])
 
   useEffect(() => {
     fetch(`/api/analytics?slug=${encodeURIComponent(analyticsSlug)}&type=character`)
@@ -123,14 +136,8 @@ export default function CharacterPage({ character, parent, type }: Props) {
       setShowModal(true)
       return
     }
-    // Show credit modal once per session
-    const CREDIT_KEY = 'scenepack_credit_seen'
-    const seen = (() => { try { return sessionStorage.getItem(CREDIT_KEY) === '1' } catch { return false } })()
-    if (!seen) {
-      setCreditModal({ url, packLabel })
-      return
-    }
-    proceedWithDownload(url, packLabel)
+    // Credit modal shows before every download
+    setCreditModal({ url, packLabel })
   }, [session, proceedWithDownload])
 
   /* ── Two-button row used in single-pack layout ── */
@@ -306,7 +313,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
         )}
       </AnimatePresence>
 
-      {/* Credit acknowledgement modal — shown once per session before download */}
+      {/* Credit acknowledgement modal — shown before every download, 5s wait before continuing */}
       <AnimatePresence>
         {creditModal && (
           <motion.div
@@ -333,15 +340,16 @@ export default function CharacterPage({ character, parent, type }: Props) {
                 </span>
               </div>
               <button
+                disabled={creditSeconds > 0}
                 onClick={() => {
-                  try { sessionStorage.setItem('scenepack_credit_seen', '1') } catch (_) {}
+                  if (creditSeconds > 0) return
                   const { url, packLabel } = creditModal
                   setCreditModal(null)
                   proceedWithDownload(url, packLabel)
                 }}
-                style={{ width: '100%', background: 'var(--mob-red)', color: 'var(--mob-cream)', fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.15rem', padding: '1rem', borderRadius: '0.375rem', border: 'none', cursor: 'pointer', letterSpacing: '0.04em', marginBottom: '0.5rem' }}
+                style={{ width: '100%', background: 'var(--mob-red)', color: 'var(--mob-cream)', fontFamily: '"Mobsters","Palatino Linotype",serif', fontSize: '1.15rem', padding: '1rem', borderRadius: '0.375rem', border: 'none', cursor: creditSeconds > 0 ? 'not-allowed' : 'pointer', opacity: creditSeconds > 0 ? 0.55 : 1, letterSpacing: '0.04em', marginBottom: '0.5rem', transition: 'opacity 0.2s' }}
               >
-                Got it — take me to my pack →
+                {creditSeconds > 0 ? `Please wait ${creditSeconds}s…` : 'Got it — take me to my pack →'}
               </button>
               <div style={{ textAlign: 'center' }}>
                 <button
@@ -374,12 +382,14 @@ export default function CharacterPage({ character, parent, type }: Props) {
 
               {redirectModal.kind === 'drive' ? (
                 <>
-                  <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', lineHeight: 1.7, marginBottom: '0.75rem' }}>
+                  <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', lineHeight: 1.7, marginBottom: SHOW_ONLY_DOWNLOAD_WARNING ? '0.75rem' : '1rem' }}>
                     Your scenepack is hosted on Google Drive. Once redirected, download all files as shown below.
                   </p>
-                  <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#e55c35', lineHeight: 1.6, marginBottom: '1.25rem', fontWeight: 600 }}>
-                    ⚠️ Only download from Google Drive or Mega from this site.
-                  </p>
+                  {SHOW_ONLY_DOWNLOAD_WARNING && (
+                    <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#e55c35', lineHeight: 1.6, marginBottom: '1.25rem', fontWeight: 600 }}>
+                      ⚠️ Only download from Google Drive or Mega from this site.
+                    </p>
+                  )}
                   {/* Guide image */}
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
@@ -391,12 +401,14 @@ export default function CharacterPage({ character, parent, type }: Props) {
                 </>
               ) : (
                 <>
-                  <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', lineHeight: 1.7, marginBottom: '0.75rem' }}>
+                  <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: 'var(--mob-cream)', lineHeight: 1.7, marginBottom: SHOW_ONLY_DOWNLOAD_WARNING ? '0.75rem' : '1.5rem' }}>
                     Your scenepack is hosted on Mega. Once redirected your download will begin automatically or click the download button to start it.
                   </p>
-                  <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#e55c35', lineHeight: 1.6, marginBottom: '1.5rem', fontWeight: 600 }}>
-                    ⚠️ Only download from Google Drive or Mega links provided on this site.
-                  </p>
+                  {SHOW_ONLY_DOWNLOAD_WARNING && (
+                    <p style={{ fontFamily: '"IM Fell English", Georgia, serif', color: '#e55c35', lineHeight: 1.6, marginBottom: '1.5rem', fontWeight: 600 }}>
+                      ⚠️ Only download from Google Drive or Mega links provided on this site.
+                    </p>
+                  )}
                 </>
               )}
 
