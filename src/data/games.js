@@ -300,6 +300,32 @@ export const games = [
           { label: 'Aesthetic / Best Clips', image: '/character-pages/Raul_scp.png', packLink: 'https://drive.google.com/drive/folders/1yl_XzEcIFqt-EqBXoeLAtH1T2Rm0oyUo?usp=sharing', creatorId: IDRISS },
         ],
       },
+      {
+        id: 'kordell-grant',
+        name: 'Kordell "KG" Grant',
+        slug: 'kordell-grant',
+        image: '/characters/kordell_pic.png',
+        pageImage: '/character-pages/kordell_scp.png',
+        description: "One of the standout faces from the GTA 6 trailers. Smooth, sharp and impossible to ignore every time he's on screen.",
+        packLink: DISCORD,
+        dateAdded: '2026-12-24',
+        packs: [
+          { label: 'Aesthetic / Best Clips', image: '/character-pages/kordell_scp.png', packLink: 'https://drive.google.com/drive/folders/1OAFksMgEAseV_1lOv6eCJZyYD6UX0yx4?usp=sharing', creatorId: IDRISS },
+        ],
+      },
+      {
+        id: 'papa-audacity',
+        name: 'Papa Audacity',
+        slug: 'papa-audacity',
+        image: '/characters/Papa_Audacity_pic.png',
+        pageImage: '/character-pages/papa_scp.png',
+        description: 'Loud, bold and unforgettable. One of the wildest personalities in the GTA 6 trailers.',
+        packLink: DISCORD,
+        dateAdded: '2026-12-24',
+        packs: [
+          { label: 'Aesthetic / Best Clips', image: '/character-pages/papa_scp.png', packLink: 'https://drive.google.com/drive/folders/1Fm3-I4PQ2u-6r__3L2bwNcidAQkqFGhP?usp=sharing', creatorId: IDRISS },
+        ],
+      },
     ],
   },
   {

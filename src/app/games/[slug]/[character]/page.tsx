@@ -22,10 +22,20 @@ const CHAR_META: Record<string, { title: string; description: string; keywords: 
     title: 'Lucia Caminos Scenepack — GTA 6 (GTA VI) | Idriss Scenes',
     description: 'Free Lucia Caminos scenepack from GTA 6 (GTA VI, Grand Theft Auto 6). Aesthetic and best clips in 1080p 24fps. Free GTA6 scenepack download for video editors.',
     keywords: 'lucia caminos scenepack, lucia gta 6 scenepack, gta 6 scenepack, gta6 scenepack, gta vi scenepack, grand theft auto 6 scenepack, grand theft auto vi scenepack, gta 6 edit clips, gta 6 aesthetic, free gta 6 scenepack, lucia gta vi scenepack, gta6 edit pack, 1080p gta 6 clips',
-  },  'gta-vi__raul-bautista': {
+  },
+  'gta-vi__raul-bautista': {
     title: 'Raul Bautista Scenepack — GTA 6 (GTA VI) | Idriss Scenes',
     description: 'Free Raul Bautista scenepack from GTA 6 (GTA VI, GTA6, Grand Theft Auto 6). Free scenepack download in 1080p 24fps with aesthetic and best edit clips for video editors.',
     keywords: 'raul bautista scenepack, raul gta 6 scenepack, raul bautista gta 6, gta 6 scenepack, gta6 scenepack, gta vi scenepack, grand theft auto 6 scenepack, gta 6 clips, gta 6 edit clips, free gta 6 scenepack',
+  },  'gta-vi__kordell-grant': {
+    title: 'Kordell KG Grant Scenepack: GTA 6 (GTA VI) | Idriss Scenes',
+    description: 'Free Kordell "KG" Grant scenepack from GTA 6 (GTA VI, GTA6, Grand Theft Auto 6). Free scenepack download in 1080p 24fps with aesthetic and best edit clips for video editors.',
+    keywords: 'kordell kg grant scenepack, kordell grant scenepack, kordell kg grant gta 6, gta 6 scenepack, gta6 scenepack, gta vi scenepack, grand theft auto 6 scenepack, gta 6 clips, gta 6 edit clips, free gta 6 scenepack, kg gta 6 scenepack, kordell grant gta 6, kg scenepack',
+  },
+  'gta-vi__papa-audacity': {
+    title: 'Papa Audacity Scenepack: GTA 6 (GTA VI) | Idriss Scenes',
+    description: 'Free Papa Audacity scenepack from GTA 6 (GTA VI, GTA6, Grand Theft Auto 6). Free scenepack download in 1080p 24fps with aesthetic and best edit clips for video editors.',
+    keywords: 'papa audacity scenepack, papa audacity gta 6, gta 6 scenepack, gta6 scenepack, gta vi scenepack, grand theft auto 6 scenepack, gta 6 clips, gta 6 edit clips, free gta 6 scenepack',
   },
 
 }

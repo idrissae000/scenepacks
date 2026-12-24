@@ -25,7 +25,13 @@ const STOP_WORDS = new Set(['the', 'a', 'an', 'of', 'and', 'or', 'in', 'v', 'to'
 // Slugs that must only match their own specific keywords to prevent cross-contamination
 const SLUG_EXACT_KEYWORDS: Record<string, string[]> = {
   'gta-v':  ['gtav', 'gta-v', 'gta_v', 'gta5', 'gta-5', 'gta_5', 'santos', 'michael', 'trevor', 'franklin'],
-  'gta-vi': ['gtavi', 'gta-vi', 'gta_vi', 'gta6', 'gta-6', 'gta_6', 'leonida', 'jason', 'duval', 'lucia', 'caminos', 'raul', 'bautista'],
+  'gta-vi': ['gtavi', 'gta-vi', 'gta_vi', 'gta6', 'gta-6', 'gta_6', 'leonida', 'jason', 'duval', 'lucia', 'caminos', 'raul', 'bautista', 'kordell', 'grant', 'papa', 'audacity'],
+}
+
+// Short keywords that only count as a whole word/separated token in a filename
+// (kg-, _kg, kg.png), so they cannot match unrelated names.
+const SLUG_TOKEN_KEYWORDS: Record<string, string[]> = {
+  'gta-vi': ['kg'],
 }
 
 // Generic words that must never be used as background-match keywords
@@ -41,12 +47,14 @@ export function getBackgroundsAuto(data: any[]): string[] {
   }
 
   const keywords = new Set<string>()
+  const tokenKeywords = new Set<string>()
   for (const item of data) {
     const slug: string = item.slug?.toLowerCase() ?? ''
 
     // Items with exact keyword overrides skip the generic slug/name extraction
     if (SLUG_EXACT_KEYWORDS[slug]) {
       for (const k of SLUG_EXACT_KEYWORDS[slug]) keywords.add(k)
+      for (const k of SLUG_TOKEN_KEYWORDS[slug] ?? []) tokenKeywords.add(k)
       continue
     }
 
@@ -68,7 +76,8 @@ export function getBackgroundsAuto(data: any[]): string[] {
   const matched: string[] = []
   for (const file of files) {
     const name = file.toLowerCase()
-    if (Array.from(keywords).some(k => name.includes(k)) && !seen.has(file)) {
+    const tokenHit = Array.from(tokenKeywords).some(k => new RegExp(`(^|[^a-z0-9])${k}([^a-z0-9]|$)`).test(name))
+    if ((Array.from(keywords).some(k => name.includes(k)) || tokenHit) && !seen.has(file)) {
       seen.add(file)
       matched.push(`/backgrounds/${file}`)
     }
