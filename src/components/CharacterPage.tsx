@@ -14,6 +14,16 @@ const CREDIT_WAIT_SECONDS = 5
 // The "only download from Google Drive / Mega from this site" warning is kept
 // here for later; flip to true to show it again in the redirect modal.
 const SHOW_ONLY_DOWNLOAD_WARNING = false
+// The "You're being redirected to Google Drive / Mega" instruction screen is kept
+// below for later; flip to true to show it again before the pack opens.
+const SHOW_REDIRECT_MODAL = false
+
+// If the browser blocks the new tab (the click happened a moment ago, before the
+// Discord check), fall back to opening the pack in this tab so nobody is stuck.
+function openPack(url: string) {
+  const win = window.open(url, '_blank')
+  if (!win) window.location.assign(url)
+}
 
 const CREATOR_TIKTOKS: Record<string, string> = {
   '349045631656001537': '@idriss.ae on TikTok',
@@ -120,10 +130,10 @@ export default function CharacterPage({ character, parent, type }: Props) {
     trackDownload('web', packLabel)
     const isDrive = target.includes('drive.google.com')
     const isMega = target.includes('mega.nz') || target.includes('mega.co.nz')
-    if (isDrive || isMega) {
+    if (SHOW_REDIRECT_MODAL && (isDrive || isMega)) {
       setRedirectModal({ url: target, kind: isDrive ? 'drive' : 'mega' })
     } else {
-      window.open(target, '_blank')
+      openPack(target)
     }
   }, [downloadUrl, trackDownload])
 
