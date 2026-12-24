@@ -280,7 +280,7 @@ export const games = [
         slug: 'lucia-caminos',
         image: '/characters/lucia_pic.png',
         pageImage: '/character-pages/lucia_scp.png',
-        description: 'Fierce, resourceful and fighting for a better life. Lucia is the heart of the story and half of the most talked-about duo in gaming.',
+        description: "Fierce, resourceful and fighting for a better life. Lucia is the heart of the story and one half of Vice City's most dangerous duo.",
         packLink: DISCORD,
         dateAdded: '2026-12-05',
         packs: [
@@ -293,7 +293,7 @@ export const games = [
         slug: 'raul-bautista',
         image: '/characters/raul_pic.png',
         pageImage: '/character-pages/Raul_scp.png',
-        description: 'Charming, calculating and always chasing the next score. One of the most talked-about faces in the GTA 6 trailers.',
+        description: 'A veteran bank robber with a charming smile and an appetite for risk. He takes Jason and Lucia under his wing and shows them how Vice City really works.',
         packLink: DISCORD,
         dateAdded: '2026-12-09',
         packs: [
@@ -306,7 +306,7 @@ export const games = [
         slug: 'kordell-grant',
         image: '/characters/kordell_pic.png',
         pageImage: '/character-pages/kordell_scp.png',
-        description: "One of the standout faces from the GTA 6 trailers. Smooth, sharp and impossible to ignore every time he's on screen.",
+        description: 'A bodybuilder with a crew of his own and a history with Raul. Big presence, bigger plans.',
         packLink: DISCORD,
         dateAdded: '2026-12-24',
         packs: [
@@ -319,7 +319,7 @@ export const games = [
         slug: 'papa-audacity',
         image: '/characters/Papa_Audacity_pic.png',
         pageImage: '/character-pages/papa_scp.png',
-        description: 'Loud, bold and unforgettable. One of the wildest personalities in the GTA 6 trailers.',
+        description: 'The loud, fearless face of AudaCity. A daredevil stuntman whose stunts get bigger every time.',
         packLink: DISCORD,
         dateAdded: '2026-12-24',
         packs: [

@@ -15,13 +15,17 @@ type SortType = 'popular' | 'newest'
 
 const PAGE_SIZE = 12
 
+// Names match on any query; description text matches from 4 letters up so short words don't flood results.
+const matchesChar = (name: string, description: string | undefined, q: string) =>
+  name.toLowerCase().includes(q) || (q.length >= 4 && !!description && description.toLowerCase().includes(q))
+
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function buildAllChars(): any[] {
   const result: any[] = []
   for (const s of shows as any[]) {
     for (const c of s.characters) {
       result.push({
-        name: c.name, slug: c.slug, image: c.image,
+        name: c.name, slug: c.slug, image: c.image, description: c.description || '',
         dateAdded: c.dateAdded || '2020-01-01',
         parentName: s.name, parentSlug: s.slug,
         type: 'show', href: `/shows/${s.slug}/${c.slug}`,
@@ -32,7 +36,7 @@ function buildAllChars(): any[] {
   for (const m of movies as any[]) {
     for (const c of m.characters) {
       result.push({
-        name: c.name, slug: c.slug, image: c.image,
+        name: c.name, slug: c.slug, image: c.image, description: c.description || '',
         dateAdded: c.dateAdded || '2020-01-01',
         parentName: m.name, parentSlug: m.slug,
         type: 'movie', href: `/movies/${m.slug}/${c.slug}`,
@@ -43,7 +47,7 @@ function buildAllChars(): any[] {
   for (const g of games as any[]) {
     for (const c of g.characters) {
       result.push({
-        name: c.name, slug: c.slug, image: c.image,
+        name: c.name, slug: c.slug, image: c.image, description: c.description || '',
         dateAdded: c.dateAdded || '2020-01-01',
         parentName: g.name, parentSlug: g.slug,
         type: 'game', href: `/games/${g.slug}/${c.slug}`,
@@ -54,7 +58,7 @@ function buildAllChars(): any[] {
   for (const s of sports as any[]) {
     for (const c of s.characters) {
       result.push({
-        name: c.name, slug: c.slug, image: c.image,
+        name: c.name, slug: c.slug, image: c.image, description: c.description || '',
         dateAdded: c.dateAdded || '2020-01-01',
         parentName: s.name, parentSlug: s.slug,
         type: 'sport', href: `/sports/${s.slug}/${c.slug}`,
@@ -136,19 +140,19 @@ export default function HomeBrowse({ trendingChars, initialAnalytics }: HomeBrow
       const isGta6Query = GTA6_ALIASES.some(alias => q.includes(alias) || (alias.includes(q) && q.length >= 4))
       return ALL_CHARS.filter(c => {
         if (isGta6Query) return c.parentSlug === 'gta-vi'
-        return c.name.toLowerCase().includes(q) || c.parentName.toLowerCase().includes(q)
+        return matchesChar(c.name, c.description, q) || c.parentName.toLowerCase().includes(q)
       })
     }
     if (filter === 'show') {
       return (shows as any[]).filter(s =>
         s.name.toLowerCase().includes(q) ||
-        s.characters.some((c: any) => c.name.toLowerCase().includes(q))
+        s.characters.some((c: any) => matchesChar(c.name, c.description, q))
       )
     }
     if (filter === 'movie') {
       return (movies as any[]).filter(m =>
         m.name.toLowerCase().includes(q) ||
-        m.characters.some((c: any) => c.name.toLowerCase().includes(q))
+        m.characters.some((c: any) => matchesChar(c.name, c.description, q))
       )
     }
     if (filter === 'game') {
@@ -157,12 +161,12 @@ export default function HomeBrowse({ trendingChars, initialAnalytics }: HomeBrow
       const isGta6Query = GTA6_ALIASES.some(alias => q.includes(alias) || alias.includes(q) && q.length >= 4)
       return (games as any[]).filter(g => {
         if (isGta6Query) return g.slug === 'gta-vi'
-        return g.name.toLowerCase().includes(q) || g.characters.some((c: any) => c.name.toLowerCase().includes(q))
+        return g.name.toLowerCase().includes(q) || g.characters.some((c: any) => matchesChar(c.name, c.description, q))
       })
     }
     return (sports as any[]).filter(s =>
       s.name.toLowerCase().includes(q) ||
-      s.characters.some((c: any) => c.name.toLowerCase().includes(q))
+      s.characters.some((c: any) => matchesChar(c.name, c.description, q))
     )
   }, [query, filter, isSearching])
 
