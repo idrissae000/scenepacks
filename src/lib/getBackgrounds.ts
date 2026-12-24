@@ -34,6 +34,15 @@ const SLUG_TOKEN_KEYWORDS: Record<string, string[]> = {
   'gta-vi': ['kg'],
 }
 
+// GTA V keywords that are also the start of the matching GTA VI keywords
+// (gtav / gtavi, gta-v / gta-vi, gta_v / gta_vi): never match the GTA VI form.
+const NOT_FOLLOWED_BY_I = new Set(['gtav', 'gta-v', 'gta_v'])
+
+function matchesKeyword(name: string, k: string): boolean {
+  if (NOT_FOLLOWED_BY_I.has(k)) return new RegExp(`${k}(?!i)`).test(name)
+  return name.includes(k)
+}
+
 // Generic words that must never be used as background-match keywords
 const BLOCKED_GENERIC = new Set(['gta', 'grand', 'theft', 'vi', 'auto'])
 
@@ -77,7 +86,7 @@ export function getBackgroundsAuto(data: any[]): string[] {
   for (const file of files) {
     const name = file.toLowerCase()
     const tokenHit = Array.from(tokenKeywords).some(k => new RegExp(`(^|[^a-z0-9])${k}([^a-z0-9]|$)`).test(name))
-    if ((Array.from(keywords).some(k => name.includes(k)) || tokenHit) && !seen.has(file)) {
+    if ((Array.from(keywords).some(k => matchesKeyword(name, k)) || tokenHit) && !seen.has(file)) {
       seen.add(file)
       matched.push(`/backgrounds/${file}`)
     }
