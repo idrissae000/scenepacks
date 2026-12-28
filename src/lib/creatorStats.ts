@@ -20,6 +20,7 @@ export interface CreatorWithStats {
   tiktok: string
   tiktokUrl: string
   discordServer?: string
+  liveName?: boolean
   role: string
   bannerImage: string
   totalPacks: number

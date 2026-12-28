@@ -6,19 +6,20 @@ import { getCreatorStats, CreatorWithStats } from '@/lib/creatorStats'
 
 const CREATOR_STATS = getCreatorStats().sort((a, b) => b.totalPacks - a.totalPacks)
 
-function useDiscordAvatar(discordId: string) {
-  const [url, setUrl] = useState<string | null>(null)
+function useDiscordProfile(discordId: string) {
+  const [profile, setProfile] = useState<{ url: string | null; name: string | null }>({ url: null, name: null })
   useEffect(() => {
     fetch(`/api/discord/avatar?discordId=${discordId}`)
       .then(r => r.json())
-      .then(d => setUrl(d.url))
+      .then(d => setProfile({ url: d.url ?? null, name: d.name ?? null }))
       .catch(() => {})
   }, [discordId])
-  return url
+  return profile
 }
 
 function CreatorRow({ creator }: { creator: CreatorWithStats }) {
-  const avatar = useDiscordAvatar(creator.discordId)
+  const { url: avatar, name: liveName } = useDiscordProfile(creator.discordId)
+  const displayName = creator.liveName && liveName ? liveName : creator.name
   const logos = creator.franchises.slice(0, 6)
 
   return (
@@ -75,7 +76,7 @@ function CreatorRow({ creator }: { creator: CreatorWithStats }) {
             fontFamily: '"Mobsters","Palatino Linotype",serif',
             color: 'var(--mob-cream)', fontSize: '1.2rem',
           }}>
-            {creator.name}
+            {displayName}
           </div>
           <div style={{ color: 'var(--mob-taupe)', fontSize: '0.8rem', marginTop: '0.15rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
             {creator.role}

@@ -6,15 +6,15 @@ import { getCreatorStats, CreatorWithStats, CreatorFranchise } from '@/lib/creat
 
 const ALL_CREATORS = getCreatorStats()
 
-function useDiscordAvatar(discordId: string) {
-  const [url, setUrl] = useState<string | null>(null)
+function useDiscordProfile(discordId: string) {
+  const [profile, setProfile] = useState<{ url: string | null; name: string | null }>({ url: null, name: null })
   useEffect(() => {
     fetch(`/api/discord/avatar?discordId=${discordId}`)
       .then(r => r.json())
-      .then(d => setUrl(d.url))
+      .then(d => setProfile({ url: d.url ?? null, name: d.name ?? null }))
       .catch(() => {})
   }, [discordId])
-  return url
+  return profile
 }
 
 function FranchiseCard({ franchise }: { franchise: CreatorFranchise }) {
@@ -55,7 +55,7 @@ function FranchiseCard({ franchise }: { franchise: CreatorFranchise }) {
   )
 }
 
-function CreatorSidebar({ creator, avatar }: { creator: CreatorWithStats; avatar: string | null }) {
+function CreatorSidebar({ creator, avatar, name }: { creator: CreatorWithStats; avatar: string | null; name: string }) {
   return (
     <aside style={{
       width: '220px',
@@ -92,7 +92,7 @@ function CreatorSidebar({ creator, avatar }: { creator: CreatorWithStats; avatar
       {/* Name + meta */}
       <div style={{ textAlign: 'center' }}>
         <div style={{ fontFamily: '"Mobsters","Palatino Linotype",serif', color: 'var(--mob-cream)', fontSize: '1.4rem', lineHeight: 1.15 }}>
-          {creator.name}
+          {name}
         </div>
         <div style={{ color: 'var(--mob-taupe)', fontSize: '0.75rem', fontFamily: 'Inter, system-ui, sans-serif', marginTop: '0.2rem' }}>
           {creator.role}
@@ -165,7 +165,8 @@ function CreatorSidebar({ creator, avatar }: { creator: CreatorWithStats; avatar
 
 export default function CreatorPageClient({ slug, bannerUrl }: { slug: string; bannerUrl: string }) {
   const creator = ALL_CREATORS.find(c => c.slug === slug)
-  const avatar = useDiscordAvatar(creator?.discordId ?? '')
+  const { url: avatar, name: liveName } = useDiscordProfile(creator?.discordId ?? '')
+  const displayName = creator?.liveName && liveName ? liveName : (creator?.name ?? '')
 
   if (!creator) {
     return (
@@ -180,7 +181,7 @@ export default function CreatorPageClient({ slug, bannerUrl }: { slug: string; b
       <div className="mx-auto max-w-7xl px-4" style={{ paddingTop: '7rem', paddingBottom: '4rem' }}>
         <div style={{ display: 'flex', gap: '3rem', alignItems: 'flex-start' }}>
           {/* Left sidebar */}
-          <CreatorSidebar creator={creator} avatar={avatar} />
+          <CreatorSidebar creator={creator} avatar={avatar} name={displayName} />
 
           {/* Right: packs */}
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -191,7 +192,7 @@ export default function CreatorPageClient({ slug, bannerUrl }: { slug: string; b
                 fontSize: '1.8rem',
                 marginBottom: '0.5rem',
               }}>
-                Scenepacks by {creator.name}
+                Scenepacks by {displayName}
               </h2>
               <div className="divider-stain max-w-[60px] mt-2" />
             </div>

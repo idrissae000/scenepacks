@@ -72,6 +72,23 @@ export async function getAnalyticsMap(): Promise<Record<string, { views: number;
   }
 }
 
+export async function getDiscordProfile(discordId: string): Promise<{ avatarUrl: string; name: string | null }> {
+  try {
+    const res = await fetch(`https://discord.com/api/users/${discordId}`, {
+      headers: { Authorization: `Bot ${process.env.DISCORD_BOT_TOKEN}` },
+      next: { revalidate: 3600 },
+    })
+    if (!res.ok) return { avatarUrl: DEFAULT_AVATAR, name: null }
+    const user = await res.json()
+    return {
+      avatarUrl: user.avatar ? `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.png?size=256` : DEFAULT_AVATAR,
+      name: user.global_name ?? user.username ?? null,
+    }
+  } catch {
+    return { avatarUrl: DEFAULT_AVATAR, name: null }
+  }
+}
+
 export async function getDiscordAvatar(discordId: string): Promise<string> {
   try {
     const res = await fetch(`https://discord.com/api/users/${discordId}`, {

@@ -31,4 +31,14 @@ export const creators = [
     role: 'Creator',
     bannerImage: '/creator-banners/inko.jpg',
   },
+  {
+    id: '1308202740752584794',
+    slug: 'miggyae',
+    name: 'miggyae',
+    liveName: true,
+    discordId: '1308202740752584794',
+    tiktok: 'miggyae',
+    tiktokUrl: 'https://www.tiktok.com/@miggyae',
+    role: 'Creator',
+  },
 ]

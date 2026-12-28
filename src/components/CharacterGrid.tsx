@@ -3,8 +3,9 @@
 import React, { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
+import EditedByBadge from './EditedByBadge'
 
-interface Character { name: string; slug: string; image: string; description: string; packLink: string; groupLabel?: string }
+interface Character { name: string; slug: string; image: string; description: string; packLink: string; groupLabel?: string; editedBy?: { handle: string; url: string } }
 
 interface Theme {
   accent: string; highlight?: string; text: string; muted: string
@@ -77,7 +78,9 @@ export default function CharacterGrid({ show, baseHref }: Props) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, delay: i * 0.06 }}
+                style={{ position: 'relative' }}
               >
+                {char.editedBy && <EditedByBadge editedBy={char.editedBy} style={{ top: '0.75rem', left: '0.75rem' }} />}
                 <Link href={`${baseHref}/${char.slug}`} className="block group">
                   <article
                     className={`${t.cardClass} rounded-md overflow-hidden h-full`}

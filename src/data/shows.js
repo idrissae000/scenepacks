@@ -2,6 +2,7 @@ const DISCORD = 'https://discord.com/invite/98C5YUeEz7'
 const IDRISS = '349045631656001537'
 const INKO   = '1097775170443292702'
 const MYERS  = '793756836628660226'
+const MIGGYAE = '1308202740752584794'
 
 function char(name, description = '', image = '', dateAdded = '2026-01-01') {
   const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -382,6 +383,10 @@ export const shows = [
       cursor: 'default',
     },
     characters: [
+      // New creator card — kept first so it stays on top. Separate from the original Rick Grimes card below.
+      { ...char('Rick Grimes', 'Aesthetic Rick Grimes clips from The Walking Dead. Clean, moody edits built for your next edit.', '/characters/rick2.png', '2026-12-28'), slug: 'rick-grimes-aesthetic', pageImage: '/character-pages/rickscp2.png', driveLink: 'https://drive.google.com/file/d/17mx_0cavk2EDy4sKBBmIUSV095n6P_2C/view?usp=drive_link', creatorId: MIGGYAE, editedBy: { handle: '@miggyae', url: 'https://www.tiktok.com/@miggyae' }, packs: [
+        { label: 'Aesthetic Clips', image: '/character-pages/rickscp2.png', packLink: 'https://drive.google.com/file/d/17mx_0cavk2EDy4sKBBmIUSV095n6P_2C/view?usp=drive_link', creatorId: MIGGYAE },
+      ]},
       { ...char('Rick Grimes', "The sheriff who became a survivor. Whatever it takes to protect his people — he'll do it.", '/characters/Rick_Grimespic.png', '2026-04-20'), pageImage: '/character-pages/Rick_Sad_s8scp.png', driveLink: 'https://mega.nz/file/ythyQQLA#y4jjCsgecTsWhzA5cyHrL7p3_5jxHwVkY3V_wXIAOBQ', creatorId: MYERS },
       { ...char('Shane Walsh', "Rick's best friend and his greatest enemy. Shane never stopped doing what he thought was right.", '/characters/Shane_Walshpic.png', '2026-04-20'), pageImage: '/character-pages/Shanewalshscp.png', packs: [
         { label: 'Aesthetic Pack — Season 1-2', image: '/character-pages/Shanewalshscp.png', packLink: 'https://mega.nz/file/mgAwXJ6A#jiIhPWG-ADOk5PkdhwAtzlsUvt-RANYROlmbXb-ruoY', resolution: '1080p 24fps 16:9', credit: '@myers.pr on TikTok', creatorId: MYERS },

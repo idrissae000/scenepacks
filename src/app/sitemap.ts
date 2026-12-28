@@ -3,6 +3,7 @@ import { shows } from '@/data/shows'
 import { movies } from '@/data/movies'
 import { games } from '@/data/games'
 import { sports } from '@/data/sports'
+import { creators } from '@/data/creators'
 
 const BASE = 'https://idrissscenes.com'
 
@@ -20,8 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${BASE}/dmca`, lastModified: new Date() },
     { url: `${BASE}/contact`, lastModified: new Date() },
     { url: `${BASE}/creators`, lastModified: new Date() },
-    { url: `${BASE}/creators/idriss`, lastModified: new Date() },
-    { url: `${BASE}/creators/inko-visuals`, lastModified: new Date() },
+    ...(creators as any[]).map(c => ({ url: `${BASE}/creators/${c.slug}`, lastModified: new Date() })),
   ]
 
   const showRoutes = shows.flatMap((s: any) => [

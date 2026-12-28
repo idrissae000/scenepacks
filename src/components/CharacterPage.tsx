@@ -29,6 +29,7 @@ const CREATOR_TIKTOKS: Record<string, string> = {
   '349045631656001537': '@idriss.ae on TikTok',
   '1097775170443292702': '@inko.visuals on TikTok',
   '793756836628660226': '@myers.pr on TikTok',
+  '1308202740752584794': '@miggyae on TikTok',
 }
 
 interface Pack { label: string; image: string; packLink: string; resolution?: string; credit?: string; creatorId?: string }
@@ -92,6 +93,7 @@ export default function CharacterPage({ character, parent, type }: Props) {
     }).then(r => r.json()).then(d => { if (d.views != null) setViews(d.views) }).catch(() => {})
   }, [analyticsSlug, character.name])
 
+  const editedBy = (character as any).editedBy as { handle: string; url: string } | undefined
   const trackDownload = useCallback((method: 'discord' | 'web' | 'unknown' = 'unknown', packLabel?: string) => {
     setDownloads(prev => (prev ?? 0) + 1)
     const discordId = (session?.user as any)?.discordId ?? null
@@ -99,7 +101,11 @@ export default function CharacterPage({ character, parent, type }: Props) {
     fetch('/api/analytics/download', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ slug: analyticsSlug, type: 'character', label: character.name, method, discordId, username, packLabel: packLabel ?? null }),
+      body: JSON.stringify({
+        slug: analyticsSlug, type: 'character', label: character.name, method, discordId, username,
+        creatorId: character.packs?.find(p => p.label === packLabel)?.creatorId ?? (character as any).creatorId ?? null,
+        packLabel: packLabel ?? null,
+      }),
     })
       .then(r => r.json())
       .then(d => { if (d.downloads != null) setDownloads(d.downloads) })
@@ -483,6 +489,17 @@ export default function CharacterPage({ character, parent, type }: Props) {
                 <p className="text-base leading-relaxed max-w-2xl" style={{ color: isSport ? '#ffffff' : t.muted, fontFamily: t.bodyFont, textShadow: sportShadow }}>
                   {character.description}
                 </p>
+                {editedBy && (
+                  <a
+                    href={editedBy.url} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 mt-5 transition-transform duration-200 hover:scale-[1.03]"
+                    style={{ padding: '0.6rem 1.1rem', borderRadius: '999px', background: 'rgba(0,0,0,0.85)', border: '2px solid #fe2c55', boxShadow: '0 4px 18px rgba(0,0,0,0.6)', textDecoration: 'none', color: '#ffffff', fontFamily: 'Inter, system-ui, sans-serif', fontWeight: 700, fontSize: '1rem' }}
+                  >
+                    <TikTokIcon size={18} color="#25f4ee" />
+                    <span>Edited by <span style={{ color: '#fe2c55' }}>{editedBy.handle}</span></span>
+                    <span aria-hidden="true" style={{ opacity: 0.7 }}>↗</span>
+                  </a>
+                )}
               </motion.div>
 
               {/* Pack cards — each with its own Pack Includes + buttons */}
@@ -541,7 +558,9 @@ export default function CharacterPage({ character, parent, type }: Props) {
                           <div>
                             <div style={{ fontSize: '0.6rem', color: '#a09080', fontFamily: t.bodyFont, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Credit required</div>
                             <div style={{ fontSize: '0.9rem', fontWeight: 700, color: accent, fontFamily: t.headingFont, textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>
-                              {pack.credit || CREATOR_TIKTOKS[pack.creatorId ?? ''] || '@idriss.ae on TikTok'}
+                              {editedBy
+                                ? <a href={editedBy.url} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Edited by {editedBy.handle}</a>
+                                : (pack.credit || CREATOR_TIKTOKS[pack.creatorId ?? ''] || '@idriss.ae on TikTok')}
                             </div>
                           </div>
                         </div>
@@ -647,7 +666,9 @@ export default function CharacterPage({ character, parent, type }: Props) {
                     <div>
                       <div style={{ fontSize: '0.6rem', color: '#a09080', fontFamily: t.bodyFont, textTransform: 'uppercase', letterSpacing: '0.1em' }}>Credit required</div>
                       <div style={{ fontSize: '0.9rem', fontWeight: 700, color: accent, fontFamily: t.headingFont, textShadow: '0 1px 4px rgba(0,0,0,0.8)' }}>
-                        {CREATOR_TIKTOKS[(character as any).creatorId ?? ''] || '@idriss.ae on TikTok'}
+                        {editedBy
+                          ? <a href={editedBy.url} target="_blank" rel="noopener noreferrer" style={{ color: 'inherit', textDecoration: 'underline' }}>Edited by {editedBy.handle}</a>
+                          : (CREATOR_TIKTOKS[(character as any).creatorId ?? ''] || '@idriss.ae on TikTok')}
                       </div>
                     </div>
                   </div>

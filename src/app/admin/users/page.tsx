@@ -570,6 +570,8 @@ export default function AdminPage() {
           const CREATOR_NAMES: Record<string, string> = {
             '349045631656001537': 'Idriss',
             '1097775170443292702': 'Inko.visuals',
+            '793756836628660226': 'Myers.pr',
+            '1308202740752584794': 'miggyae',
           }
           const creatorEvents = events.filter(e => (e as any).creator_id)
           const byCreator: Record<string, { total: number; recent: any[] }> = {}

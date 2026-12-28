@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { CreatorWithStats } from '@/lib/creatorStats'
 
-export type CreatorWithAvatar = CreatorWithStats & { avatarUrl: string }
+export type CreatorWithAvatar = CreatorWithStats & { avatarUrl: string; displayName?: string }
 
 function CreatorCard({ creator }: { creator: CreatorWithAvatar }) {
   const logos = creator.franchises.slice(0, 4)
@@ -63,7 +63,7 @@ function CreatorCard({ creator }: { creator: CreatorWithAvatar }) {
               fontFamily: '"Mobsters","Palatino Linotype",serif',
               color: 'var(--mob-cream)', fontSize: '1.05rem', lineHeight: 1.1,
             }}>
-              {creator.name}
+              {creator.displayName ?? creator.name}
             </div>
             <div style={{ color: 'var(--mob-taupe)', fontSize: '0.72rem', marginTop: '0.2rem', fontFamily: 'Inter, system-ui, sans-serif' }}>
               {creator.role}
