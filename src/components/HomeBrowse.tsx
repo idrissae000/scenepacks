@@ -8,7 +8,6 @@ import { movies } from '@/data/movies'
 import { games } from '@/data/games'
 import { sports } from '@/data/sports'
 import TrendingCarousel from '@/components/TrendingCarousel'
-import EditedByBadge from '@/components/EditedByBadge'
 import { TrendingChar } from '@/lib/serverData'
 
 type FilterType = 'all' | 'show' | 'movie' | 'game' | 'sport'
@@ -16,10 +15,10 @@ type SortType = 'popular' | 'newest'
 
 const PAGE_SIZE = 12
 
-// Names and credited editors match on any query; description text matches from 4 letters up so short words don't flood results.
+// Names (and any extra search terms on a card) match on any query; description text matches from 4 letters up so short words don't flood results.
 const matchesChar = (c: any, q: string) =>
   c.name.toLowerCase().includes(q) ||
-  (!!c.editedBy?.handle && c.editedBy.handle.toLowerCase().includes(q)) ||
+  (Array.isArray(c.searchTerms) && c.searchTerms.some((t: string) => t.toLowerCase().includes(q))) ||
   (q.length >= 4 && !!c.description && c.description.toLowerCase().includes(q))
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -28,7 +27,7 @@ function buildAllChars(): any[] {
   for (const s of shows as any[]) {
     for (const c of s.characters) {
       result.push({
-        name: c.name, slug: c.slug, image: c.image, description: c.description || '', editedBy: c.editedBy,
+        name: c.name, slug: c.slug, image: c.image, description: c.description || '', searchTerms: c.searchTerms,
         dateAdded: c.dateAdded || '2020-01-01',
         parentName: s.name, parentSlug: s.slug,
         type: 'show', href: `/shows/${s.slug}/${c.slug}`,
@@ -39,7 +38,7 @@ function buildAllChars(): any[] {
   for (const m of movies as any[]) {
     for (const c of m.characters) {
       result.push({
-        name: c.name, slug: c.slug, image: c.image, description: c.description || '', editedBy: c.editedBy,
+        name: c.name, slug: c.slug, image: c.image, description: c.description || '', searchTerms: c.searchTerms,
         dateAdded: c.dateAdded || '2020-01-01',
         parentName: m.name, parentSlug: m.slug,
         type: 'movie', href: `/movies/${m.slug}/${c.slug}`,
@@ -50,7 +49,7 @@ function buildAllChars(): any[] {
   for (const g of games as any[]) {
     for (const c of g.characters) {
       result.push({
-        name: c.name, slug: c.slug, image: c.image, description: c.description || '', editedBy: c.editedBy,
+        name: c.name, slug: c.slug, image: c.image, description: c.description || '', searchTerms: c.searchTerms,
         dateAdded: c.dateAdded || '2020-01-01',
         parentName: g.name, parentSlug: g.slug,
         type: 'game', href: `/games/${g.slug}/${c.slug}`,
@@ -61,7 +60,7 @@ function buildAllChars(): any[] {
   for (const s of sports as any[]) {
     for (const c of s.characters) {
       result.push({
-        name: c.name, slug: c.slug, image: c.image, description: c.description || '', editedBy: c.editedBy,
+        name: c.name, slug: c.slug, image: c.image, description: c.description || '', searchTerms: c.searchTerms,
         dateAdded: c.dateAdded || '2020-01-01',
         parentName: s.name, parentSlug: s.slug,
         type: 'sport', href: `/sports/${s.slug}/${c.slug}`,
@@ -382,9 +381,7 @@ function CharCard({ char, index, isNew, isTrending }: { char: any; index: number
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.3) }}
-      style={{ position: 'relative' }}
     >
-      {char.editedBy && <EditedByBadge editedBy={char.editedBy} style={{ top: '0.5rem', right: '0.5rem', fontSize: '0.66rem', padding: '0.3rem 0.55rem' }} />}
       <Link href={char.href} className="block group"
         style={{ aspectRatio: '1 / 1', position: 'relative', overflow: 'hidden', borderRadius: '0.5rem', display: 'block' }}>
         <div style={{ position: 'absolute', inset: 0, transition: 'border-color 200ms', border: '2px solid rgba(255,255,255,0.07)', borderRadius: '0.5rem', zIndex: 2, pointerEvents: 'none' }}

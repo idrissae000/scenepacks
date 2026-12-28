@@ -384,7 +384,7 @@ export const shows = [
     },
     characters: [
       // New creator card — kept first so it stays on top. Separate from the original Rick Grimes card below.
-      { ...char('Rick Grimes', 'Aesthetic Rick Grimes clips from The Walking Dead. Clean, moody edits built for your next edit.', '/characters/rick2.png', '2026-12-28'), slug: 'rick-grimes-aesthetic', pageImage: '/character-pages/rickscp2.png', driveLink: 'https://drive.google.com/file/d/17mx_0cavk2EDy4sKBBmIUSV095n6P_2C/view?usp=drive_link', creatorId: MIGGYAE, editedBy: { handle: '@miggyae', url: 'https://www.tiktok.com/@miggyae' }, packs: [
+      { ...char('Rick Grimes', 'Aesthetic Rick Grimes clips from The Walking Dead. Clean, moody edits built for your next edit.', '/characters/rick2.png', '2026-12-28'), slug: 'rick-grimes-aesthetic', pageImage: '/character-pages/rickscp2.png', driveLink: 'https://drive.google.com/file/d/17mx_0cavk2EDy4sKBBmIUSV095n6P_2C/view?usp=drive_link', creatorId: MIGGYAE, searchTerms: ['miggyae'], packs: [
         { label: 'Aesthetic Clips', image: '/character-pages/rickscp2.png', packLink: 'https://drive.google.com/file/d/17mx_0cavk2EDy4sKBBmIUSV095n6P_2C/view?usp=drive_link', creatorId: MIGGYAE },
       ]},
       { ...char('Rick Grimes', "The sheriff who became a survivor. Whatever it takes to protect his people — he'll do it.", '/characters/Rick_Grimespic.png', '2026-04-20'), pageImage: '/character-pages/Rick_Sad_s8scp.png', driveLink: 'https://mega.nz/file/ythyQQLA#y4jjCsgecTsWhzA5cyHrL7p3_5jxHwVkY3V_wXIAOBQ', creatorId: MYERS },

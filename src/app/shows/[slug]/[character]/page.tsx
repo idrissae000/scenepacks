@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation'
 import { shows } from '@/data/shows'
+import { creators } from '@/data/creators'
 import CharacterPage from '@/components/CharacterPage'
 
 interface Props { params: { slug: string; character: string } }
@@ -10,7 +11,7 @@ const BASE_URL = 'https://idrissscenes.com'
 const CHAR_META: Record<string, { title: string; description: string; keywords: string }> = {
   'the-walking-dead__rick-grimes-aesthetic': {
     title: 'Rick Grimes Aesthetic Clips — The Walking Dead Scenepack | Idriss Scenes',
-    description: 'Free Rick Grimes aesthetic clips scenepack from The Walking Dead, edited by @miggyae. Clean, moody edit clips for video editors. Free Rick Grimes scenepack download.',
+    description: 'Free Rick Grimes aesthetic clips scenepack from The Walking Dead. Clean, moody edit clips for video editors. Credit: @miggyae. Free Rick Grimes scenepack download.',
     keywords: 'Rick Grimes scenepack, Rick Grimes aesthetic clips, The Walking Dead scenepack, rick grimes scenepack download, free rick grimes scenepack, rick grimes 4k clips, rick grimes edit clips, the walking dead aesthetic clips, the walking dead scenepack download, free the walking dead scenepack, the walking dead 4k clips, twd scenepack, miggyae scenepack',
   },
 }
@@ -71,7 +72,7 @@ export default function ShowCharacterPage({ params }: Props) {
   if (!show || !char) notFound()
 
   const meta = CHAR_META[`${show.slug}__${char.slug}`]
-  const editedBy = (char as any).editedBy as { handle: string; url: string } | undefined
+  const creator = (creators as any[]).find(c => c.id === (char as any).creatorId)
   const jsonLd = meta ? {
     '@context': 'https://schema.org',
     '@type': 'VideoObject',
@@ -79,7 +80,7 @@ export default function ShowCharacterPage({ params }: Props) {
     description: meta.description,
     thumbnailUrl: `${BASE_URL}${(char as any).pageImage || char.image}`,
     uploadDate: (char as any).dateAdded,
-    creator: editedBy ? { '@type': 'Person', name: editedBy.handle, url: editedBy.url } : { '@type': 'Person', name: 'Idriss' },
+    creator: creator ? { '@type': 'Person', name: `@${creator.tiktok}`, url: creator.tiktokUrl } : { '@type': 'Person', name: 'Idriss' },
     url: `${BASE_URL}/shows/${show.slug}/${char.slug}`,
   } : null
 
